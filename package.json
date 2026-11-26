@@ -1,0 +1,19 @@
+{
+  "name": "glint-authenticator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A beautiful, private, open-source 2FA authenticator for Chrome, Edge and Firefox.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "e2e": "node test/e2e/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

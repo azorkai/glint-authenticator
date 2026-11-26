@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Verify</title>
+<style>body{font:16px system-ui;display:grid;place-items:center;min-height:90vh}.boxes{display:flex;gap:8px}.boxes input{width:44px;height:54px;font-size:24px;text-align:center}</style></head>
+<body><div><h2>Enter the 6-digit verification code</h2><div class="boxes" id="boxes"></div><p id="out"></p></div>
+<script>
+const box=document.getElementById('boxes');
+for(let i=0;i<6;i++){const el=document.createElement('input');el.maxLength=1;el.inputMode='numeric';el.setAttribute('aria-label','Digit '+(i+1));
+el.addEventListener('input',()=>{if(el.value&&el.nextElementSibling)el.nextElementSibling.focus();document.getElementById('out').textContent=[...box.children].map(x=>x.value).join('');});box.appendChild(el);}
+</script></body></html>

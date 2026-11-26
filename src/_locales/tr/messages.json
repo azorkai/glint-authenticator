@@ -1,0 +1,494 @@
+{
+  "extName": {
+    "message": "Glint Authenticator"
+  },
+  "extDescription": {
+    "message": "Şık ve gizlilik odaklı 2FA doğrulayıcı. Akıllı otomatik doldurma, ekrandan ya da görselden QR okuma, kolay içe/dışa aktarma."
+  },
+  "cmdOpen": {
+    "message": "Glint'i aç"
+  },
+  "cmdFill": {
+    "message": "Bu sitenin 2FA kodunu doldur"
+  },
+  "menuFill": {
+    "message": "Glint ile 2FA kodunu doldur"
+  },
+  "chipTitle": {
+    "message": "Kodu doldur"
+  },
+  "chipLocked": {
+    "message": "Glint kilitli. Kilidi açmak için araç çubuğundaki Glint simgesine tıkla."
+  },
+  "chipUnverified": {
+    "message": "İsim eşleşiyor, site doğrulanmadı"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "lockTitle": {
+    "message": "Tekrar hoş geldin"
+  },
+  "lockSubtitle": {
+    "message": "Kodlarına ulaşmak için parolanı gir."
+  },
+  "password": {
+    "message": "Parola"
+  },
+  "unlock": {
+    "message": "Kilidi aç"
+  },
+  "lockNow": {
+    "message": "Şimdi kilitle"
+  },
+  "wrongPassword": {
+    "message": "Parola yanlış"
+  },
+  "scanQr": {
+    "message": "QR kodu tara"
+  },
+  "addAccount": {
+    "message": "Hesap ekle"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "searchPlaceholder": {
+    "message": "Hesaplarda ara…"
+  },
+  "emptyTitle": {
+    "message": "Henüz hesap yok"
+  },
+  "emptyText": {
+    "message": "2FA kurulum sayfasındaki QR kodu tara, ekran görüntüsü bırak ya da başka bir uygulamadan yedek içe aktar."
+  },
+  "scanPage": {
+    "message": "Bu sayfayı tara"
+  },
+  "fromImage": {
+    "message": "Görselden ekle"
+  },
+  "enterManually": {
+    "message": "Anahtarı elle gir"
+  },
+  "importBackup": {
+    "message": "Yedek içe aktar"
+  },
+  "noResults": {
+    "message": "Eşleşen hesap yok"
+  },
+  "forThisSite": {
+    "message": "Bu site için"
+  },
+  "pinned": {
+    "message": "Sabitlenenler"
+  },
+  "allAccounts": {
+    "message": "Tüm hesaplar"
+  },
+  "rememberQuestion": {
+    "message": "$1 adresi $2 için hatırlansın mı? Bir dahaki sefere kod burada kendiliğinden önerilir."
+  },
+  "remember": {
+    "message": "Hatırla"
+  },
+  "notNow": {
+    "message": "Şimdi değil"
+  },
+  "remembered": {
+    "message": "Site kaydedildi"
+  },
+  "clickToCopy": {
+    "message": "Kopyalamak için tıkla"
+  },
+  "unnamed": {
+    "message": "Adsız"
+  },
+  "nextCode": {
+    "message": "Sonraki kod"
+  },
+  "fillOnPage": {
+    "message": "Bu sayfada doldur"
+  },
+  "edit": {
+    "message": "Düzenle"
+  },
+  "modeScan": {
+    "message": "Tara"
+  },
+  "modeImage": {
+    "message": "Görsel"
+  },
+  "modeManual": {
+    "message": "Elle"
+  },
+  "modeText": {
+    "message": "Metin"
+  },
+  "scanHint": {
+    "message": "Glint $1 sayfasında QR kod arayacak. Kodun ekranda göründüğünden emin ol."
+  },
+  "scanUnavailable": {
+    "message": "2FA kurulum sayfasını bir sekmede aç, ardından QR kodu taramak için Glint'i aç."
+  },
+  "scanPrivacy": {
+    "message": "Ekran görüntüsü cihazında işlenir, hiçbir yere gönderilmez."
+  },
+  "dropTitle": {
+    "message": "QR görsellerini buraya bırak"
+  },
+  "dropText": {
+    "message": "ya da dosya seçmek için tıkla (ekran görüntüsü, fotoğraf, Google Authenticator dışa aktarma QR'ı)"
+  },
+  "pasteHint": {
+    "message": "İpucu: görseli Ctrl+V ile de yapıştırabilirsin."
+  },
+  "issuer": {
+    "message": "Servis"
+  },
+  "accountName": {
+    "message": "Hesap"
+  },
+  "secretKey": {
+    "message": "Gizli anahtar"
+  },
+  "advanced": {
+    "message": "Gelişmiş seçenekler"
+  },
+  "type": {
+    "message": "Tür"
+  },
+  "algorithm": {
+    "message": "Algoritma"
+  },
+  "digits": {
+    "message": "Hane"
+  },
+  "digitsShort": {
+    "message": "hane"
+  },
+  "period": {
+    "message": "Süre (sn)"
+  },
+  "counter": {
+    "message": "Sayaç"
+  },
+  "websiteOptional": {
+    "message": "Web sitesi (otomatik doldurma için, isteğe bağlı)"
+  },
+  "invalidSecret": {
+    "message": "Bu gizli anahtar geçersiz görünüyor. Yalnızca A–Z harfleri ve 2–7 rakamlarını içermeli."
+  },
+  "pasteUris": {
+    "message": "otpauth:// bağlantılarını, Google Authenticator dışa aktarma bağlantısını ya da bir yedek dosyasının içeriğini yapıştır"
+  },
+  "continue": {
+    "message": "Devam"
+  },
+  "reviewTitle": {
+    "message": "$1 hesap bulundu"
+  },
+  "cancel": {
+    "message": "Vazgeç"
+  },
+  "addSelected": {
+    "message": "Seçilenleri ekle"
+  },
+  "addedN": {
+    "message": "$1 hesap eklendi"
+  },
+  "addedSkipped": {
+    "message": "$1 eklendi, $2 tekrar atlandı"
+  },
+  "alreadyExists": {
+    "message": "Bu hesap zaten var"
+  },
+  "nothingFound": {
+    "message": "Hesap bulunamadı"
+  },
+  "someSkipped": {
+    "message": "$1 öge okunamadı ve atlandı."
+  },
+  "noQrFound": {
+    "message": "Görselde QR kod bulunamadı"
+  },
+  "noQrOnPage": {
+    "message": "Bu sayfada görünen bir QR kod yok"
+  },
+  "scanFailed": {
+    "message": "Bu sayfa taranamadı"
+  },
+  "backupPasswordPrompt": {
+    "message": "Bu yedek şifreli. Parolasını gir:"
+  },
+  "editAccount": {
+    "message": "Hesabı düzenle"
+  },
+  "websites": {
+    "message": "Web siteleri"
+  },
+  "addWebsite": {
+    "message": "Site ekle ve Enter'a bas"
+  },
+  "websitesHelp": {
+    "message": "Kodlar yalnızca bu sitelerde (ve servisin bilinen sitelerinde) otomatik doldurulur."
+  },
+  "remove": {
+    "message": "Kaldır"
+  },
+  "pinToTop": {
+    "message": "Üste sabitle"
+  },
+  "reveal": {
+    "message": "Göster / gizle"
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "showQr": {
+    "message": "QR göster"
+  },
+  "delete": {
+    "message": "Sil"
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "deleted": {
+    "message": "Silindi"
+  },
+  "copied": {
+    "message": "Kod kopyalandı"
+  },
+  "secretCopied": {
+    "message": "Gizli anahtar kopyalandı"
+  },
+  "filled": {
+    "message": "Kod dolduruldu"
+  },
+  "noFieldCopied": {
+    "message": "Sayfada kod alanı bulunamadı; kod panoya kopyalandı"
+  },
+  "confirmDelete": {
+    "message": "\"$1\" silinsin mi? Başka bir giriş yolun olduğundan emin ol, yoksa hesaba erişimini kaybedebilirsin."
+  },
+  "security": {
+    "message": "Güvenlik"
+  },
+  "encryptedOn": {
+    "message": "Kasan parolanla şifreli (AES-256-GCM, PBKDF2 600k)."
+  },
+  "encryptedOff": {
+    "message": "Kodların bu cihazda şifresiz duruyor. Şifrelemek için bir parola belirle."
+  },
+  "newPassword": {
+    "message": "Yeni parola"
+  },
+  "repeatPassword": {
+    "message": "Parolayı tekrarla"
+  },
+  "setPassword": {
+    "message": "Parolayla şifrele"
+  },
+  "changePassword": {
+    "message": "Parolayı değiştir"
+  },
+  "removePassword": {
+    "message": "Parolayı kaldır"
+  },
+  "confirmRemovePassword": {
+    "message": "Parola kaldırılsın mı? Kodların bu cihazda şifresiz saklanacak."
+  },
+  "passwordSet": {
+    "message": "Kasa şifrelendi"
+  },
+  "passwordRemoved": {
+    "message": "Parola kaldırıldı"
+  },
+  "passwordTooShort": {
+    "message": "En az 6 karakter kullan"
+  },
+  "passwordsDontMatch": {
+    "message": "Parolalar eşleşmiyor"
+  },
+  "autoLock": {
+    "message": "Otomatik kilit"
+  },
+  "minutes": {
+    "message": "$1 dk"
+  },
+  "never": {
+    "message": "Tarayıcı kapanınca"
+  },
+  "autofill": {
+    "message": "Otomatik doldurma"
+  },
+  "autofillAuto": {
+    "message": "Otomatik"
+  },
+  "autofillSuggest": {
+    "message": "Öner"
+  },
+  "autofillOff": {
+    "message": "Kapalı"
+  },
+  "autofillHelp_auto": {
+    "message": "Bir site kod istediğinde ve ona ait tek bir kayıtlı hesap varsa Glint kodu kendisi doldurur. Benzer görünen alan adlarına asla otomatik doldurma yapılmaz."
+  },
+  "autofillHelp_suggest": {
+    "message": "Glint kod alanlarının içinde küçük bir düğme gösterir; tek tıkla doğru kod dolar."
+  },
+  "autofillHelp_off": {
+    "message": "Glint sayfalara kendiliğinden dokunmaz. Yine de açılır pencereden, sağ tık menüsünden ya da klavye kısayoluyla doldurabilirsin."
+  },
+  "inlineIcon": {
+    "message": "Kod alanlarında düğme göster"
+  },
+  "shortcutHelp": {
+    "message": "Kısayol: Alt+Shift+F geçerli sitenin kodunu doldurur. Alt+Shift+G Glint'i açar."
+  },
+  "appearance": {
+    "message": "Görünüm"
+  },
+  "themeAuto": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Açık"
+  },
+  "themeDark": {
+    "message": "Koyu"
+  },
+  "accent": {
+    "message": "Vurgu rengi"
+  },
+  "compact": {
+    "message": "Sıkışık liste"
+  },
+  "hideCodes": {
+    "message": "Kodları üzerine gelene kadar bulanıklaştır"
+  },
+  "showNext": {
+    "message": "Sonraki kodu göster"
+  },
+  "data": {
+    "message": "Veri"
+  },
+  "importExport": {
+    "message": "İçe ve dışa aktar"
+  },
+  "openInTab": {
+    "message": "Sekmede aç"
+  },
+  "openSource": {
+    "message": "Açık kaynak, MIT"
+  },
+  "import": {
+    "message": "İçe aktar"
+  },
+  "importFormats": {
+    "message": "Glint, Aegis, 2FAS, andOTP, Bitwarden, Google Authenticator (QR), Ente, Proton ve her türlü otpauth:// listesi. Biçim kendiliğinden algılanır."
+  },
+  "chooseFile": {
+    "message": "Yedek dosyası seç"
+  },
+  "chooseFileInTab": {
+    "message": "Dosya seç (sekmede açılır)"
+  },
+  "dropFileText": {
+    "message": "ya da buraya bırak (.json, .txt, .2fas ya da QR görselleri)"
+  },
+  "pasteText": {
+    "message": "Bunun yerine metin ya da bağlantı yapıştır"
+  },
+  "export": {
+    "message": "Dışa aktar"
+  },
+  "exportEncrypted": {
+    "message": "Şifreli yedek"
+  },
+  "exportEncryptedHelp": {
+    "message": "Parolayla korunan Glint JSON"
+  },
+  "recommended": {
+    "message": "Önerilen"
+  },
+  "exportGoogle": {
+    "message": "Telefona aktar (QR)"
+  },
+  "exportGoogleHelp": {
+    "message": "Google Authenticator, Aegis, 2FAS… ile tara"
+  },
+  "exportPlain": {
+    "message": "Şifresiz yedek"
+  },
+  "exportPlainHelp": {
+    "message": "Glint JSON, şifresiz"
+  },
+  "exportAegisHelp": {
+    "message": "Şifresiz, Aegis ve diğer uygulamalar için"
+  },
+  "exportUriHelp": {
+    "message": "Satır başına bir bağlantı, şifresiz"
+  },
+  "exportPasswordHelp": {
+    "message": "Bu yedek için bir parola seç. Geri yüklerken gerekecek."
+  },
+  "backupPassword": {
+    "message": "Yedek parolası"
+  },
+  "download": {
+    "message": "İndir"
+  },
+  "plainWarning": {
+    "message": "Şifresiz dışa aktarımlar gizli anahtarlarını açık metin olarak içerir. Güvenli bir yerde sakla, işin bitince sil."
+  },
+  "confirmPlainExport": {
+    "message": "Bu dosya gizli anahtarlarını şifresiz içerecek. Devam edilsin mi?"
+  },
+  "exported": {
+    "message": "Dışa aktarma indirildi"
+  },
+  "nothingToExport": {
+    "message": "Henüz dışa aktarılacak bir şey yok"
+  },
+  "googleQrNote": {
+    "message": "Google Authenticator'da: Hesapları aktar → Hesapları içe aktar, sonra tara."
+  },
+  "googleSkipped": {
+    "message": "$1 hesap Google Authenticator'ın desteklemediği ayarlar kullandığı için dışarıda bırakıldı."
+  },
+  "qrWarning": {
+    "message": "Bu QR kodu gören herkes kodlarını üretebilir. Kimseyle paylaşma."
+  },
+  "deleteAll": {
+    "message": "Tüm hesapları sil"
+  },
+  "confirmWipe": {
+    "message": "Bu tarayıcıdaki TÜM hesaplar silinsin mi? Geri alınamaz. Önce yedek al."
+  },
+  "typeDelete": {
+    "message": "Onaylamak için SİL yaz"
+  },
+  "deleteWord": {
+    "message": "SİL"
+  },
+  "err_aegis_encrypted": {
+    "message": "Şifreli Aegis yedekleri henüz desteklenmiyor. Aegis'ten şifresiz yedek al."
+  },
+  "err_twofas_encrypted": {
+    "message": "Şifreli 2FAS yedekleri henüz desteklenmiyor. 2FAS'tan parolasız yedek al."
+  },
+  "err_bitwarden_encrypted": {
+    "message": "Şifreli Bitwarden dışa aktarımları desteklenmiyor. Şifresiz JSON olarak dışa aktar."
+  },
+  "err_no_accounts_found": {
+    "message": "Hesap bulunamadı"
+  },
+  "err_wrong_password": {
+    "message": "Parola yanlış"
+  }
+}

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Enable 2FA</title><script src="/qrcode.js"></script>
+<style>body{font:16px system-ui;padding:40px}#qr svg{width:220px;height:220px}</style></head>
+<body><h2>Set up two-factor authentication</h2><p>Scan this QR code with your authenticator app.</p><div id="qr"></div>
+<script>
+const uri = new URLSearchParams(location.search).get('uri');
+const qr = qrcode(0,'M'); qr.addData(uri); qr.make();
+document.getElementById('qr').innerHTML = qr.createSvgTag(6, 12);
+</script></body></html>

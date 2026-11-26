@@ -1,0 +1,494 @@
+{
+  "extName": {
+    "message": "Glint Authenticator"
+  },
+  "extDescription": {
+    "message": "A beautiful, private 2FA authenticator. Smart autofill, QR scanning from your screen or images, easy import & export."
+  },
+  "cmdOpen": {
+    "message": "Open Glint"
+  },
+  "cmdFill": {
+    "message": "Fill the 2FA code for this site"
+  },
+  "menuFill": {
+    "message": "Fill 2FA code with Glint"
+  },
+  "chipTitle": {
+    "message": "Fill code"
+  },
+  "chipLocked": {
+    "message": "Glint is locked. Click the Glint icon in the toolbar to unlock."
+  },
+  "chipUnverified": {
+    "message": "Name matches, site not verified"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "lockTitle": {
+    "message": "Welcome back"
+  },
+  "lockSubtitle": {
+    "message": "Enter your password to unlock your codes."
+  },
+  "password": {
+    "message": "Password"
+  },
+  "unlock": {
+    "message": "Unlock"
+  },
+  "lockNow": {
+    "message": "Lock now"
+  },
+  "wrongPassword": {
+    "message": "Wrong password"
+  },
+  "scanQr": {
+    "message": "Scan QR code"
+  },
+  "addAccount": {
+    "message": "Add account"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "searchPlaceholder": {
+    "message": "Search accounts…"
+  },
+  "emptyTitle": {
+    "message": "No accounts yet"
+  },
+  "emptyText": {
+    "message": "Scan the QR code on a 2FA setup page, drop a screenshot, or import a backup from another app."
+  },
+  "scanPage": {
+    "message": "Scan this page"
+  },
+  "fromImage": {
+    "message": "Add from image"
+  },
+  "enterManually": {
+    "message": "Enter key manually"
+  },
+  "importBackup": {
+    "message": "Import a backup"
+  },
+  "noResults": {
+    "message": "No matching accounts"
+  },
+  "forThisSite": {
+    "message": "For this site"
+  },
+  "pinned": {
+    "message": "Pinned"
+  },
+  "allAccounts": {
+    "message": "All accounts"
+  },
+  "rememberQuestion": {
+    "message": "Remember $1 for $2? Next time its code will be suggested here automatically."
+  },
+  "remember": {
+    "message": "Remember"
+  },
+  "notNow": {
+    "message": "Not now"
+  },
+  "remembered": {
+    "message": "Site saved"
+  },
+  "clickToCopy": {
+    "message": "Click to copy"
+  },
+  "unnamed": {
+    "message": "Unnamed"
+  },
+  "nextCode": {
+    "message": "Next code"
+  },
+  "fillOnPage": {
+    "message": "Fill on this page"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "modeScan": {
+    "message": "Scan"
+  },
+  "modeImage": {
+    "message": "Image"
+  },
+  "modeManual": {
+    "message": "Manual"
+  },
+  "modeText": {
+    "message": "Text"
+  },
+  "scanHint": {
+    "message": "Glint will look for a QR code on $1. Make sure the code is visible on screen."
+  },
+  "scanUnavailable": {
+    "message": "Open the 2FA setup page in a tab, then open Glint to scan its QR code."
+  },
+  "scanPrivacy": {
+    "message": "The screenshot is processed on your device and never leaves it."
+  },
+  "dropTitle": {
+    "message": "Drop QR images here"
+  },
+  "dropText": {
+    "message": "or click to choose files (screenshots, photos, Google Authenticator export QR)"
+  },
+  "pasteHint": {
+    "message": "Tip: you can also paste an image with Ctrl+V."
+  },
+  "issuer": {
+    "message": "Service"
+  },
+  "accountName": {
+    "message": "Account"
+  },
+  "secretKey": {
+    "message": "Secret key"
+  },
+  "advanced": {
+    "message": "Advanced options"
+  },
+  "type": {
+    "message": "Type"
+  },
+  "algorithm": {
+    "message": "Algorithm"
+  },
+  "digits": {
+    "message": "Digits"
+  },
+  "digitsShort": {
+    "message": "digits"
+  },
+  "period": {
+    "message": "Period (s)"
+  },
+  "counter": {
+    "message": "Counter"
+  },
+  "websiteOptional": {
+    "message": "Website (for autofill, optional)"
+  },
+  "invalidSecret": {
+    "message": "That secret key doesn't look right. It should contain only letters A–Z and digits 2–7."
+  },
+  "pasteUris": {
+    "message": "Paste otpauth:// links, a Google Authenticator export link or a backup file's contents"
+  },
+  "continue": {
+    "message": "Continue"
+  },
+  "reviewTitle": {
+    "message": "Found $1"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "addSelected": {
+    "message": "Add selected"
+  },
+  "addedN": {
+    "message": "Added $1 account(s)"
+  },
+  "addedSkipped": {
+    "message": "Added $1, skipped $2 duplicate(s)"
+  },
+  "alreadyExists": {
+    "message": "This account already exists"
+  },
+  "nothingFound": {
+    "message": "No accounts found"
+  },
+  "someSkipped": {
+    "message": "$1 item(s) could not be read and were skipped."
+  },
+  "noQrFound": {
+    "message": "No QR code found in the image"
+  },
+  "noQrOnPage": {
+    "message": "No QR code visible on this page"
+  },
+  "scanFailed": {
+    "message": "Could not scan this page"
+  },
+  "backupPasswordPrompt": {
+    "message": "This backup is encrypted. Enter its password:"
+  },
+  "editAccount": {
+    "message": "Edit account"
+  },
+  "websites": {
+    "message": "Websites"
+  },
+  "addWebsite": {
+    "message": "Add a site and press Enter"
+  },
+  "websitesHelp": {
+    "message": "Codes are filled automatically only on these sites (and known sites of the service)."
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "pinToTop": {
+    "message": "Pin to top"
+  },
+  "reveal": {
+    "message": "Show / hide"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "showQr": {
+    "message": "Show QR"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "deleted": {
+    "message": "Deleted"
+  },
+  "copied": {
+    "message": "Code copied"
+  },
+  "secretCopied": {
+    "message": "Secret copied"
+  },
+  "filled": {
+    "message": "Code filled"
+  },
+  "noFieldCopied": {
+    "message": "No code field found on the page; the code was copied instead"
+  },
+  "confirmDelete": {
+    "message": "Delete \"$1\"? Make sure you have another way to sign in, or you could lose access to the account."
+  },
+  "security": {
+    "message": "Security"
+  },
+  "encryptedOn": {
+    "message": "Your vault is encrypted with your password (AES-256-GCM, PBKDF2 600k)."
+  },
+  "encryptedOff": {
+    "message": "Your codes are stored unencrypted on this device. Set a password to encrypt them."
+  },
+  "newPassword": {
+    "message": "New password"
+  },
+  "repeatPassword": {
+    "message": "Repeat password"
+  },
+  "setPassword": {
+    "message": "Encrypt with password"
+  },
+  "changePassword": {
+    "message": "Change password"
+  },
+  "removePassword": {
+    "message": "Remove password"
+  },
+  "confirmRemovePassword": {
+    "message": "Remove the password? Your codes will be stored unencrypted on this device."
+  },
+  "passwordSet": {
+    "message": "Vault encrypted"
+  },
+  "passwordRemoved": {
+    "message": "Password removed"
+  },
+  "passwordTooShort": {
+    "message": "Use at least 6 characters"
+  },
+  "passwordsDontMatch": {
+    "message": "Passwords don't match"
+  },
+  "autoLock": {
+    "message": "Auto-lock after"
+  },
+  "minutes": {
+    "message": "$1 min"
+  },
+  "never": {
+    "message": "Browser close"
+  },
+  "autofill": {
+    "message": "Autofill"
+  },
+  "autofillAuto": {
+    "message": "Automatic"
+  },
+  "autofillSuggest": {
+    "message": "Suggest"
+  },
+  "autofillOff": {
+    "message": "Off"
+  },
+  "autofillHelp_auto": {
+    "message": "When a site asks for a code and exactly one saved account belongs to it, Glint fills the code by itself. Look-alike domains are never filled automatically."
+  },
+  "autofillHelp_suggest": {
+    "message": "Glint shows a small button inside code fields; one click fills the right code."
+  },
+  "autofillHelp_off": {
+    "message": "Glint never touches pages by itself. You can still fill from the popup, the right-click menu or the keyboard shortcut."
+  },
+  "inlineIcon": {
+    "message": "Show button in code fields"
+  },
+  "shortcutHelp": {
+    "message": "Shortcut: Alt+Shift+F fills the code for the current site. Alt+Shift+G opens Glint."
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "themeAuto": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "accent": {
+    "message": "Accent color"
+  },
+  "compact": {
+    "message": "Compact list"
+  },
+  "hideCodes": {
+    "message": "Blur codes until hover"
+  },
+  "showNext": {
+    "message": "Show the next code"
+  },
+  "data": {
+    "message": "Data"
+  },
+  "importExport": {
+    "message": "Import & export"
+  },
+  "openInTab": {
+    "message": "Open in a tab"
+  },
+  "openSource": {
+    "message": "Open source, MIT"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "importFormats": {
+    "message": "Glint, Aegis, 2FAS, andOTP, Bitwarden, Google Authenticator (QR), Ente, Proton and any otpauth:// list. Formats are detected automatically."
+  },
+  "chooseFile": {
+    "message": "Choose a backup file"
+  },
+  "chooseFileInTab": {
+    "message": "Choose a file (opens in a tab)"
+  },
+  "dropFileText": {
+    "message": "or drop it here (.json, .txt, .2fas or QR images)"
+  },
+  "pasteText": {
+    "message": "Paste text or links instead"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "exportEncrypted": {
+    "message": "Encrypted backup"
+  },
+  "exportEncryptedHelp": {
+    "message": "Glint JSON protected by a password"
+  },
+  "recommended": {
+    "message": "Recommended"
+  },
+  "exportGoogle": {
+    "message": "To your phone (QR)"
+  },
+  "exportGoogleHelp": {
+    "message": "Scan with Google Authenticator, Aegis, 2FAS…"
+  },
+  "exportPlain": {
+    "message": "Plain backup"
+  },
+  "exportPlainHelp": {
+    "message": "Glint JSON, unencrypted"
+  },
+  "exportAegisHelp": {
+    "message": "Unencrypted, for Aegis and other apps"
+  },
+  "exportUriHelp": {
+    "message": "One link per line, unencrypted"
+  },
+  "exportPasswordHelp": {
+    "message": "Choose a password for this backup. You will need it to restore."
+  },
+  "backupPassword": {
+    "message": "Backup password"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "plainWarning": {
+    "message": "Unencrypted exports contain your secret keys in plain text. Store them somewhere safe and delete them when done."
+  },
+  "confirmPlainExport": {
+    "message": "This file will contain your secret keys unencrypted. Continue?"
+  },
+  "exported": {
+    "message": "Export downloaded"
+  },
+  "nothingToExport": {
+    "message": "There is nothing to export yet"
+  },
+  "googleQrNote": {
+    "message": "In Google Authenticator: Transfer accounts → Import accounts, then scan."
+  },
+  "googleSkipped": {
+    "message": "$1 account(s) use settings Google Authenticator cannot import and were left out."
+  },
+  "qrWarning": {
+    "message": "Anyone who sees this QR code can generate your codes. Don't share it."
+  },
+  "deleteAll": {
+    "message": "Delete all accounts"
+  },
+  "confirmWipe": {
+    "message": "Delete ALL accounts from this browser? This cannot be undone. Export a backup first."
+  },
+  "typeDelete": {
+    "message": "Type DELETE to confirm"
+  },
+  "deleteWord": {
+    "message": "DELETE"
+  },
+  "err_aegis_encrypted": {
+    "message": "Encrypted Aegis backups are not supported yet. Export an unencrypted backup from Aegis."
+  },
+  "err_twofas_encrypted": {
+    "message": "Encrypted 2FAS backups are not supported yet. Export without a password from 2FAS."
+  },
+  "err_bitwarden_encrypted": {
+    "message": "Encrypted Bitwarden exports are not supported. Export as unencrypted JSON."
+  },
+  "err_no_accounts_found": {
+    "message": "No accounts found"
+  },
+  "err_wrong_password": {
+    "message": "Wrong password"
+  }
+}
