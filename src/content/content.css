@@ -1,4 +1,4 @@
 input.glint-filled {
-  transition: box-shadow 0.25s ease, background-color 0.25s ease !important;
-  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.45) !important;
+  transition: box-shadow 0.2s ease !important;
+  box-shadow: 0 0 0 2px rgba(255, 163, 26, 0.65) !important;
 }

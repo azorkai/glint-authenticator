@@ -1,39 +1,41 @@
-// Small inline icon set (24x24, stroke based).
+// Inline icon set. One grid (24), one stroke (1.6), round caps and joins, drawn at 16 px.
 const wrap = (d, extra = '') =>
-  `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+  `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+
+// The mark: a countdown ring a quarter of the way through its window, read as a "G".
+// The bar (the hand of the timer) takes the accent colour.
+const MARK_RING = 'M20.89 15.35A9.5 9.5 0 1 1 12 2.5V6A6 6 0 1 0 16.98 15.35Z';
+const MARK_BAR = 'M12 10.25H21.34A9.5 9.5 0 0 1 21.34 13.75H12Z';
 
 export const I = {
-  logo: `<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg)"/><path d="M15.5 5.5c.8 5.4 3.1 7.7 8.5 8.5-5.4.8-7.7 3.1-8.5 8.5-.8-5.4-3.1-7.7-8.5-8.5 5.4-.8 7.7-3.1 8.5-8.5z" fill="#fff"/><path d="M23.5 19c.33 2.15 1.25 3.08 3.4 3.4-2.15.33-3.07 1.25-3.4 3.4-.33-2.15-1.25-3.07-3.4-3.4 2.15-.32 3.07-1.25 3.4-3.4z" fill="#fff" fill-opacity=".85"/></svg>`,
-  plus: wrap('<path d="M12 5v14M5 12h14"/>'),
-  search: wrap('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
-  gear: wrap('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-  lock: wrap('<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'),
-  unlock: wrap('<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5"/>'),
-  scan: wrap('<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>'),
-  qr: wrap('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>'),
-  image: wrap('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-5-5-8 9"/>'),
-  keyboard: wrap('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'),
-  text: wrap('<path d="M5 6h14M5 12h14M5 18h9"/>'),
-  copy: wrap('<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'),
-  fill: wrap('<path d="M4 12h11M11 7l5 5-5 5"/><path d="M20 4v16"/>'),
-  edit: wrap('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
-  back: wrap('<path d="M15 5l-7 7 7 7"/>'),
-  close: wrap('<path d="M6 6l12 12M18 6L6 18"/>'),
-  trash: wrap('<path d="M4 7h16M9.5 7V5h5v2M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5l1-12.5"/>'),
-  pin: wrap('<path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v6"/>'),
-  eye: wrap('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),
-  eyeOff: wrap('<path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.8M6.6 6.6A15.7 15.7 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a2.8 2.8 0 0 0 4 4"/>'),
-  download: wrap('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
-  upload: wrap('<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>'),
-  shield: wrap('<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>'),
-  globe: wrap('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5s1.1-6.2 3.5-8.5z"/>'),
-  sparkle: wrap('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
-  palette: wrap('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2a4.2 4.2 0 0 0 4.2-4.2c0-3.8-3.8-6.8-8.5-6.8z"/><circle cx="7.8" cy="11.5" r="1"/><circle cx="10" cy="7.6" r="1"/><circle cx="14.5" cy="7.6" r="1"/>'),
-  database: wrap('<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>'),
-  info: wrap('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'),
-  external: wrap('<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
+  logo: `<svg class="mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${MARK_RING}" fill="currentColor"/><path d="${MARK_BAR}" fill="var(--accent)"/></svg>`,
+  // App icon (the mark on its tile), matches assets/icon.svg.
+  appIcon: `<svg class="app-icon" viewBox="0 0 128 128" width="48" height="48" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="30" fill="#1B1A19"/><path d="M95.91 75.75A34 34 0 1 1 64 30V42.5A21.5 21.5 0 1 0 82.01 75.75Z" fill="#F4F2EC"/><path d="M64 57.75H97.42A34 34 0 0 1 97.42 70.25H64Z" fill="#FFA31A"/></svg>`,
+  plus: wrap('<path d="M12 5.5v13M5.5 12h13"/>'),
+  search: wrap('<circle cx="11" cy="11" r="6"/><path d="M15.4 15.4L20 20"/>'),
+  settings: wrap('<path d="M4 8h7.5M16.5 8H20M4 16h3.5M12.5 16H20"/><circle cx="14" cy="8" r="2.5"/><circle cx="10" cy="16" r="2.5"/>'),
+  lock: wrap('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+  unlock: wrap('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.7-1.4"/>'),
+  scan: wrap('<path d="M4.5 8.5v-2a2 2 0 0 1 2-2h2M15.5 4.5h2a2 2 0 0 1 2 2v2M19.5 15.5v2a2 2 0 0 1-2 2h-2M8.5 19.5h-2a2 2 0 0 1-2-2v-2M8 12h8"/>'),
+  qr: wrap('<rect x="4.5" y="4.5" width="6" height="6" rx="1.3"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.3"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.3"/><path d="M13.5 14h2.5M19.5 13.5v3M13.5 17v2.5h2.5M19.5 19.5v.01"/>'),
+  image: wrap('<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="M20 15l-4-4-7.5 8"/>'),
+  keyboard: wrap('<rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10.5v.01M10.33 10.5v.01M13.67 10.5v.01M17 10.5v.01M8.5 14h7"/>'),
+  text: wrap('<path d="M5 7h14M5 12h14M5 17h8"/>'),
+  copy: wrap('<rect x="9" y="9" width="10.5" height="10.5" rx="2.5"/><path d="M15 9V7a2.5 2.5 0 0 0-2.5-2.5H7A2.5 2.5 0 0 0 4.5 7v5.5A2.5 2.5 0 0 0 7 15h2"/>'),
+  fill: wrap('<path d="M4 12h11M11 8l4 4-4 4M19.5 5v14"/>'),
+  edit: wrap('<path d="M5 19l.8-3.8L16.3 4.7a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.8 18.2z"/><path d="M14.3 6.7l3 3"/>'),
+  back: wrap('<path d="M14.5 6l-6 6 6 6"/>'),
+  chevron: wrap('<path d="M9.5 6l6 6-6 6"/>'),
+  close: wrap('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+  trash: wrap('<path d="M4.5 7h15M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M6.5 7l.8 11a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5l.8-11M10 11v5M14 11v5"/>'),
+  pin: wrap('<path d="M9 4.5h6l-.7 5.5 3.2 3v1.5h-11V13l3.2-3zM12 14.5v5"/>'),
+  eye: wrap('<path d="M3 12s3.3-6 9-6 9 6 9 6-3.3 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/>'),
+  eyeOff: wrap('<path d="M4 4l16 16M10 6.2A9.4 9.4 0 0 1 12 6c5.7 0 9 6 9 6a15 15 0 0 1-2.6 3.3M6.3 7.7A15 15 0 0 0 3 12s3.3 6 9 6a8.8 8.8 0 0 0 4-1M10.1 10.1a2.7 2.7 0 0 0 3.8 3.8"/>'),
+  download: wrap('<path d="M12 4.5V15M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'),
+  upload: wrap('<path d="M12 15.5V5M7.5 9.5L12 5l4.5 4.5M5 19.5h14"/>'),
+  shield: wrap('<path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6.1z"/><path d="M9.2 12l2 2 3.6-3.8"/>'),
+  file: wrap('<path d="M7.5 3.5h6L18 8v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V8H18"/>'),
+  external: wrap('<path d="M14 4.5h5.5V10M19.5 4.5L11 13M17.5 14v3.5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2H10"/>'),
   check: wrap('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-  grip: wrap('<circle cx="9" cy="7" r=".9"/><circle cx="15" cy="7" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="17" r=".9"/><circle cx="15" cy="17" r=".9"/>'),
-  refresh: wrap('<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>'),
-  key: wrap('<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/>'),
+  refresh: wrap('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>'),
 };

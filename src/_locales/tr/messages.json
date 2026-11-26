@@ -107,6 +107,9 @@
   "nextCode": {
     "message": "Sonraki kod"
   },
+  "fill": {
+    "message": "Doldur"
+  },
   "fillOnPage": {
     "message": "Bu sayfada doldur"
   },

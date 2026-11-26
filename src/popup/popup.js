@@ -48,26 +48,18 @@ function initials(a) {
   return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
-function hashHue(str) {
-  let h = 0;
-  for (const ch of str) h = (h * 31 + ch.codePointAt(0)) >>> 0;
-  return h % 360;
-}
-
-function avatar(a, size = 40) {
+// Monogram tile. Services with a chromatic brand colour get a soft tint of it;
+// greys, blacks and unknown services stay neutral.
+function avatar(a, size = 32) {
   const brand = brandFor(a.issuer);
-  const hue = hashHue((a.issuer || a.label || '').toLowerCase());
-  const bg = brand
-    ? `linear-gradient(140deg, ${brand.c}, color-mix(in oklab, ${brand.c} 70%, #000))`
-    : `linear-gradient(140deg, hsl(${hue} 70% 62%), hsl(${(hue + 40) % 360} 65% 48%))`;
-  const light = brand && isLight(brand.c);
-  return `<div class="avatar" style="--s:${size}px;background:${bg};color:${light ? '#1a1a1a' : '#fff'}">${esc(initials(a))}</div>`;
+  const tint = brand && isChromatic(brand.c) ? brand.c : '';
+  return `<div class="avatar${tint ? ' tinted' : ''}" style="--s:${size}px${tint ? `;--c:${tint}` : ''}">${esc(initials(a))}</div>`;
 }
 
-function isLight(hex) {
+function isChromatic(hex) {
   const n = parseInt(hex.slice(1), 16);
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return 0.299 * r + 0.587 * g + 0.114 * b > 170;
+  return Math.max(r, g, b) - Math.min(r, g, b) > 48;
 }
 
 function formatCode(code) {
@@ -135,6 +127,9 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.accent = accent;
   document.documentElement.dataset.density = density;
+  try {
+    localStorage.setItem('glint-look', JSON.stringify({ theme, accent }));
+  } catch { /* storage unavailable: the popup just starts in the system theme */ }
   document.body.classList.toggle('in-tab', IN_TAB);
 }
 
@@ -192,6 +187,7 @@ function header(title, { back = true, actions = '' } = {}) {
 function render() {
   const views = { lock: viewLock, list: viewList, add: viewAdd, review: viewReview, edit: viewEdit, settings: viewSettings, backup: viewBackup, qr: viewQr };
   const view = S.status.locked ? 'lock' : S.view;
+  if (app.dataset.view && app.dataset.view !== view) $('#toast')?.classList.remove('show');
   app.innerHTML = `<div class="view view-${view}">${(views[view] || viewList)()}</div>`;
   app.dataset.view = view;
   afterRender(view);
@@ -199,14 +195,14 @@ function render() {
 
 function viewLock() {
   return `<div class="lock">
-    <div class="lock-logo">${I.logo}</div>
+    <div class="lock-logo">${I.appIcon}</div>
     <h1>${esc(t('lockTitle'))}</h1>
     <p class="muted">${esc(t('lockSubtitle'))}</p>
     <form id="unlock-form" class="lock-form">
       <input id="unlock-pass" type="password" autocomplete="current-password" placeholder="${esc(t('password'))}" autofocus>
       <button class="btn primary" type="submit">${I.unlock}<span>${esc(t('unlock'))}</span></button>
+      <p id="unlock-error" class="error" hidden></p>
     </form>
-    <p id="unlock-error" class="error" hidden></p>
   </div>`;
 }
 
@@ -223,14 +219,14 @@ function viewList() {
   let body;
   if (!S.accounts.length) {
     body = `<div class="empty">
-      <div class="empty-art">${I.shield}</div>
+      <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i><b></b><i></i><i></i><i></i></div>
       <h2>${esc(t('emptyTitle'))}</h2>
       <p class="muted">${esc(t('emptyText'))}</p>
-      <div class="empty-actions">
-        ${canFill ? `<button class="btn primary" data-act="add" data-mode="scan">${I.scan}<span>${esc(t('scanPage'))}</span></button>` : ''}
-        <button class="btn" data-act="add" data-mode="image">${I.image}<span>${esc(t('fromImage'))}</span></button>
-        <button class="btn" data-act="add" data-mode="manual">${I.keyboard}<span>${esc(t('enterManually'))}</span></button>
-        <button class="btn ghost" data-act="go" data-view="backup">${I.upload}<span>${esc(t('importBackup'))}</span></button>
+      <div class="menu empty-actions">
+        ${canFill ? `<button class="opt" data-act="add" data-mode="scan">${I.scan}<span>${esc(t('scanPage'))}</span>${I.chevron}</button>` : ''}
+        <button class="opt" data-act="add" data-mode="image">${I.image}<span>${esc(t('fromImage'))}</span>${I.chevron}</button>
+        <button class="opt" data-act="add" data-mode="manual">${I.keyboard}<span>${esc(t('enterManually'))}</span>${I.chevron}</button>
+        <button class="opt" data-act="go" data-view="backup">${I.upload}<span>${esc(t('importBackup'))}</span>${I.chevron}</button>
       </div>
     </div>`;
   } else if (!list.length) {
@@ -240,8 +236,8 @@ function viewList() {
       items.length ? `<div class="section ${cls}">${title ? `<div class="section-title">${title}</div>` : ''}<div class="cards">${items.map((a) => card(a, canFill)).join('')}</div></div>` : '';
     body =
       (S.rememberOffer ? rememberBanner() : '') +
-      section(site.length ? `${I.globe}<span>${esc(t('forThisSite'))}</span><em>${esc(host)}</em>` : '', site, 'site') +
-      section(pinned.length ? `${I.pin}<span>${esc(t('pinned'))}</span>` : '', pinned) +
+      section(site.length ? `<i class="dot"></i><span>${esc(t('forThisSite'))}</span><em>${esc(host)}</em>` : '', site, 'site') +
+      section(pinned.length ? `<span>${esc(t('pinned'))}</span>` : '', pinned) +
       section(site.length || pinned.length ? `<span>${esc(t('allAccounts'))}</span>` : '', rest);
   }
 
@@ -251,7 +247,7 @@ function viewList() {
         ${lockBtn}
         <button class="icon-btn" data-act="add" data-mode="scan" title="${esc(t('scanQr'))}">${I.scan}</button>
         <button class="icon-btn" data-act="add" data-mode="${canFill ? 'scan' : 'image'}" data-plus="1" title="${esc(t('addAccount'))}">${I.plus}</button>
-        <button class="icon-btn" data-act="go" data-view="settings" title="${esc(t('settings'))}">${I.gear}</button>
+        <button class="icon-btn" data-act="go" data-view="settings" title="${esc(t('settings'))}">${I.settings}</button>
       </div>
     </header>
     ${S.accounts.length ? `<label class="search">${I.search}<input id="search" type="search" placeholder="${esc(t('searchPlaceholder'))}" value="${esc(S.query)}" autocomplete="off" spellcheck="false"></label>` : ''}
@@ -275,34 +271,36 @@ function card(a, canFill) {
   const c = S.codes.get(a.id) || {};
   const hidden = S.settings.hideCodes;
   const draggable = !S.query;
-  const classes = ['card', hidden && 'hide-code', canFill && 'n2', a.type === 'hotp' && 'hotp'].filter(Boolean).join(' ');
+  const classes = ['card', hidden && 'hide-code'].filter(Boolean).join(' ');
   return `<article class="${classes}" data-id="${a.id}" ${draggable ? 'draggable="true"' : ''} tabindex="0" title="${esc(t('clickToCopy'))}">
     ${avatar(a)}
     <div class="meta">
       <div class="issuer">${esc(a.issuer || a.label || t('unnamed'))}</div>
       ${a.issuer && a.label ? `<div class="label">${esc(a.label)}</div>` : ''}
     </div>
+    <div class="card-actions">
+      <button class="mini" data-act="edit" data-id="${a.id}" title="${esc(t('edit'))}">${I.edit}</button>
+      ${canFill ? `<button class="mini fill" data-act="fill" data-id="${a.id}" title="${esc(t('fillOnPage'))}">${I.fill}<span>${esc(t('fill'))}</span></button>` : ''}
+    </div>
     <div class="code-wrap">
       <div class="code" data-code="${a.id}">${esc(formatCode(c.code))}</div>
+      ${a.type === 'hotp' ? '' : `<div class="next" data-next="${a.id}">${S.settings.showNextCode && c.next ? esc(formatCode(c.next)) : ''}</div>`}
+    </div>
+    <div class="status">
       ${a.type === 'hotp'
         ? `<button class="mini" data-act="hotp-next" data-id="${a.id}" title="${esc(t('nextCode'))}">${I.refresh}</button>`
-        : `<div class="next" data-next="${a.id}">${S.settings.showNextCode && c.next ? esc(formatCode(c.next)) : ''}</div>`}
-    </div>
-    ${a.type === 'hotp' ? '' : ring(a)}
-    <div class="card-actions">
-      ${canFill ? `<button class="mini accent" data-act="fill" data-id="${a.id}" title="${esc(t('fillOnPage'))}">${I.fill}</button>` : ''}
-      <button class="mini" data-act="edit" data-id="${a.id}" title="${esc(t('edit'))}">${I.edit}</button>
+        : ring(a)}
+      <span class="tick">${I.check}</span>
     </div>
   </article>`;
 }
 
+// Time left in the current window. The ring empties clockwise from twelve o'clock,
+// the same way the mark is drawn.
 function ring(a) {
-  const r = 9;
-  const circ = 2 * Math.PI * r;
-  return `<svg class="ring" viewBox="0 0 24 24" data-ring="${a.id}" data-period="${a.period}">
-    <circle cx="12" cy="12" r="${r}" class="ring-bg"/>
-    <circle cx="12" cy="12" r="${r}" class="ring-fg" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
-    <text x="12" y="12" class="ring-text"></text>
+  return `<svg class="ring" viewBox="0 0 20 20" data-ring="${a.id}" data-period="${a.period}" aria-hidden="true">
+    <circle cx="10" cy="10" r="7" class="ring-bg"/>
+    <circle cx="10" cy="10" r="7" class="ring-fg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/>
   </svg>`;
 }
 
@@ -324,7 +322,7 @@ function viewAdd() {
   let body = '';
   if (S.addMode === 'scan') {
     body = `<div class="scan-box">
-      <div class="scan-visual"><span></span>${I.qr}</div>
+      <div class="scan-visual"><svg class="frame" viewBox="0 0 96 96" aria-hidden="true"><path d="M2 22V10a8 8 0 0 1 8-8h12M74 2h12a8 8 0 0 1 8 8v12M94 74v12a8 8 0 0 1-8 8H74M22 94H10a8 8 0 0 1-8-8V74"/></svg>${I.qr}</div>
       <p>${host ? esc(t('scanHint', [host])) : esc(t('scanUnavailable'))}</p>
       <button class="btn primary wide" data-act="scan-page" ${host ? '' : 'disabled'}>${I.scan}<span>${esc(t('scanPage'))}</span></button>
       <p class="muted small">${esc(t('scanPrivacy'))}</p>
@@ -375,16 +373,16 @@ function viewReview() {
     <div class="review">${items
       .map((a, i) => `<label class="review-item">
         <input type="checkbox" data-i="${i}" checked>
-        ${avatar(a, 34)}
+        ${avatar(a, 28)}
         <div class="meta"><div class="issuer">${esc(a.issuer || a.label || t('unnamed'))}</div>${a.issuer && a.label ? `<div class="label">${esc(a.label)}</div>` : ''}</div>
         <span class="tag">${a.type.toUpperCase()}</span>
       </label>`)
       .join('')}</div>
-    <div class="sticky-actions">
-      <button class="btn ghost" data-act="go" data-view="add">${esc(t('cancel'))}</button>
-      <button class="btn primary" data-act="confirm-add">${I.check}<span>${esc(t('addSelected'))}</span></button>
-    </div>
-  </main>`;
+  </main>
+  <footer class="actions">
+    <button class="btn ghost" data-act="go" data-view="add">${esc(t('cancel'))}</button>
+    <button class="btn primary" data-act="confirm-add">${I.check}<span>${esc(t('addSelected'))}</span></button>
+  </footer>`;
 }
 
 function viewEdit() {
@@ -393,9 +391,9 @@ function viewEdit() {
   const a = { ...stored, ...(S.editDraft || {}) };
   const host = hostOf(S.tab?.url || '');
   const suggest = host && !a.domains.includes(domainToRemember(S.tab.url)) ? domainToRemember(S.tab.url) : '';
-  return header(t('editAccount')) + `<main class="scroll pad">
-    <div class="edit-hero">${avatar(a, 56)}<div><div class="issuer big">${esc(a.issuer || a.label)}</div><div class="muted">${esc(a.type.toUpperCase())} · ${esc(a.algorithm)} · ${a.digits} ${esc(t('digitsShort'))}${a.type !== 'hotp' ? ` · ${a.period}s` : ''}</div></div></div>
-    <form id="edit-form" class="form">
+  return header(t('editAccount')) + `<form id="edit-form" class="shell"><main class="scroll pad">
+    <div class="edit-hero">${avatar(a, 40)}<div><div class="issuer big">${esc(a.issuer || a.label)}</div><div class="muted">${esc(a.type.toUpperCase())} · ${esc(a.algorithm)} · ${a.digits} ${esc(t('digitsShort'))}${a.type !== 'hotp' ? ` · ${a.period}s` : ''}</div></div></div>
+    <div class="form">
       <div class="row2">
         <label class="field"><span>${esc(t('issuer'))}</span><input name="issuer" value="${esc(a.issuer)}" autocomplete="off"></label>
         <label class="field"><span>${esc(t('accountName'))}</span><input name="label" value="${esc(a.label)}" autocomplete="off"></label>
@@ -407,72 +405,87 @@ function viewEdit() {
         ${suggest ? `<button type="button" class="link" data-act="add-domain" data-domain="${esc(suggest)}">+ ${esc(suggest)}</button>` : ''}
         <small class="muted">${esc(t('websitesHelp'))}</small>
       </div>
-      <label class="switch-row"><span>${I.pin}${esc(t('pinToTop'))}</span><input type="checkbox" name="pinned" class="switch" ${a.pinned ? 'checked' : ''}></label>
+      <label class="switch-row"><span>${esc(t('pinToTop'))}</span><input type="checkbox" name="pinned" class="switch" ${a.pinned ? 'checked' : ''}></label>
       <div class="field"><span>${esc(t('secretKey'))}</span>
         <div class="secret-row"><code class="mono">${S.revealSecret ? esc(a.secret.replace(/(.{4})/g, '$1 ').trim()) : '•••• •••• •••• ••••'}</code>
           <button type="button" class="mini" data-act="reveal" title="${esc(t('reveal'))}">${S.revealSecret ? I.eyeOff : I.eye}</button>
           <button type="button" class="mini" data-act="copy-secret" title="${esc(t('copy'))}">${I.copy}</button>
         </div>
       </div>
-      <div class="btn-row">
+      <div class="btn-row split">
         <button type="button" class="btn" data-act="show-qr" data-id="${a.id}">${I.qr}<span>${esc(t('showQr'))}</span></button>
         <button type="button" class="btn danger" data-act="delete" data-id="${a.id}">${I.trash}<span>${esc(t('delete'))}</span></button>
       </div>
-      <div class="sticky-actions">
-        <button type="button" class="btn ghost" data-act="go" data-view="list">${esc(t('cancel'))}</button>
-        <button type="submit" class="btn primary">${I.check}<span>${esc(t('save'))}</span></button>
-      </div>
-    </form>
-  </main>`;
+    </div>
+  </main>
+  <footer class="actions">
+    <button type="button" class="btn ghost" data-act="go" data-view="list">${esc(t('cancel'))}</button>
+    <button type="submit" class="btn primary">${I.check}<span>${esc(t('save'))}</span></button>
+  </footer></form>`;
 }
 
 function viewSettings() {
   const s = S.settings;
-  const accents = ['iris', 'ocean', 'mint', 'sunset', 'rose'];
+  const accents = ['amber', 'moss', 'sky', 'rose', 'graphite'];
+  const accent = accents.includes(s.accent) ? s.accent : accents[0];
   const lockOpts = [[1, '1'], [5, '5'], [15, '15'], [60, '60'], [0, t('never')]];
+  const toggle = (label, attrs, on) =>
+    `<label class="setting"><span>${esc(label)}</span><input type="checkbox" class="switch" ${attrs} ${on ? 'checked' : ''}></label>`;
+  const passFields = `<input type="password" name="p1" placeholder="${esc(t('newPassword'))}" autocomplete="new-password" minlength="6">
+             <input type="password" name="p2" placeholder="${esc(t('repeatPassword'))}" autocomplete="new-password">`;
   return header(t('settings')) + `<main class="scroll pad settings">
     <section class="group">
-      <h2>${I.shield}<span>${esc(t('security'))}</span></h2>
-      ${S.status.encrypted
-        ? `<p class="muted small">${esc(t('encryptedOn'))}</p>
-           <form id="pass-form" class="form compact">
-             <input type="password" name="p1" placeholder="${esc(t('newPassword'))}" autocomplete="new-password" minlength="6">
-             <input type="password" name="p2" placeholder="${esc(t('repeatPassword'))}" autocomplete="new-password">
-             <div class="btn-row"><button class="btn small primary" type="submit">${esc(t('changePassword'))}</button>
-             <button class="btn small ghost" type="button" data-act="remove-password">${esc(t('removePassword'))}</button></div>
-           </form>
-           <div class="setting"><span>${esc(t('autoLock'))}</span><select data-setting="autoLockMinutes">${lockOpts.map(([v, l]) => `<option value="${v}" ${s.autoLockMinutes == v ? 'selected' : ''}>${esc(v ? t('minutes', [l]) : l)}</option>`).join('')}</select></div>`
-        : `<p class="muted small">${esc(t('encryptedOff'))}</p>
-           <form id="pass-form" class="form compact">
-             <input type="password" name="p1" placeholder="${esc(t('newPassword'))}" autocomplete="new-password" minlength="6">
-             <input type="password" name="p2" placeholder="${esc(t('repeatPassword'))}" autocomplete="new-password">
-             <button class="btn small primary" type="submit">${I.lock}<span>${esc(t('setPassword'))}</span></button>
-           </form>`}
+      <h2>${esc(t('security'))}</h2>
+      <div class="panel">
+        ${S.status.encrypted
+          ? `<div class="block">
+               <p class="note">${I.lock}<span>${esc(t('encryptedOn'))}</span></p>
+               <form id="pass-form" class="form compact">
+                 ${passFields}
+                 <div class="btn-row"><button class="btn small primary" type="submit">${esc(t('changePassword'))}</button>
+                 <button class="btn small" type="button" data-act="remove-password">${esc(t('removePassword'))}</button></div>
+               </form>
+             </div>
+             <div class="setting"><span>${esc(t('autoLock'))}</span><select data-setting="autoLockMinutes">${lockOpts.map(([v, l]) => `<option value="${v}" ${s.autoLockMinutes == v ? 'selected' : ''}>${esc(v ? t('minutes', [l]) : l)}</option>`).join('')}</select></div>`
+          : `<div class="block">
+               <p class="note">${I.unlock}<span>${esc(t('encryptedOff'))}</span></p>
+               <form id="pass-form" class="form compact">
+                 ${passFields}
+                 <div class="btn-row"><button class="btn small primary" type="submit">${I.lock}<span>${esc(t('setPassword'))}</span></button></div>
+               </form>
+             </div>`}
+      </div>
     </section>
     <section class="group">
-      <h2>${I.sparkle}<span>${esc(t('autofill'))}</span></h2>
-      ${segmented('autofill', s.autofill, [['auto', t('autofillAuto')], ['suggest', t('autofillSuggest')], ['off', t('autofillOff')]])}
-      <p class="muted small">${esc(t('autofillHelp_' + s.autofill))}</p>
-      <label class="setting"><span>${esc(t('inlineIcon'))}</span><input type="checkbox" class="switch" data-setting="inlineIcon" ${s.inlineIcon ? 'checked' : ''}></label>
-      <p class="muted small">${esc(t('shortcutHelp'))}</p>
+      <h2>${esc(t('autofill'))}</h2>
+      <div class="panel">
+        <div class="block">
+          ${segmented('autofill', s.autofill, [['auto', t('autofillAuto')], ['suggest', t('autofillSuggest')], ['off', t('autofillOff')]])}
+          <p class="muted small">${esc(t('autofillHelp_' + s.autofill))}</p>
+        </div>
+        ${toggle(t('inlineIcon'), 'data-setting="inlineIcon"', s.inlineIcon)}
+      </div>
+      <p class="hint">${esc(t('shortcutHelp'))}</p>
     </section>
     <section class="group">
-      <h2>${I.palette}<span>${esc(t('appearance'))}</span></h2>
-      ${segmented('theme', s.theme, [['auto', t('themeAuto')], ['light', t('themeLight')], ['dark', t('themeDark')]])}
-      <div class="setting"><span>${esc(t('accent'))}</span><div class="swatches">${accents.map((a) => `<button class="swatch ${s.accent === a ? 'on' : ''}" data-accent="${a}" title="${a}"></button>`).join('')}</div></div>
-      <label class="setting"><span>${esc(t('compact'))}</span><input type="checkbox" class="switch" data-setting="density" data-on="compact" data-off="comfortable" ${s.density === 'compact' ? 'checked' : ''}></label>
-      <label class="setting"><span>${esc(t('hideCodes'))}</span><input type="checkbox" class="switch" data-setting="hideCodes" ${s.hideCodes ? 'checked' : ''}></label>
-      <label class="setting"><span>${esc(t('showNext'))}</span><input type="checkbox" class="switch" data-setting="showNextCode" ${s.showNextCode ? 'checked' : ''}></label>
+      <h2>${esc(t('appearance'))}</h2>
+      <div class="panel">
+        <div class="block">${segmented('theme', s.theme, [['auto', t('themeAuto')], ['light', t('themeLight')], ['dark', t('themeDark')]])}</div>
+        <div class="setting"><span>${esc(t('accent'))}</span><div class="swatches">${accents.map((a) => `<button class="swatch ${accent === a ? 'on' : ''}" data-accent="${a}" title="${a[0].toUpperCase() + a.slice(1)}" aria-label="${a}"></button>`).join('')}</div></div>
+        ${toggle(t('compact'), 'data-setting="density" data-on="compact" data-off="comfortable"', s.density === 'compact')}
+        ${toggle(t('hideCodes'), 'data-setting="hideCodes"', s.hideCodes)}
+        ${toggle(t('showNext'), 'data-setting="showNextCode"', s.showNextCode)}
+      </div>
     </section>
     <section class="group">
-      <h2>${I.database}<span>${esc(t('data'))}</span></h2>
-      <button class="btn wide" data-act="go" data-view="backup">${I.download}<span>${esc(t('importExport'))}</span></button>
-      ${IN_TAB ? '' : `<button class="btn wide ghost" data-act="open-tab">${I.external}<span>${esc(t('openInTab'))}</span></button>`}
+      <h2>${esc(t('data'))}</h2>
+      <div class="menu">
+        <button class="opt" data-act="go" data-view="backup">${I.download}<span>${esc(t('importExport'))}</span>${I.chevron}</button>
+        ${IN_TAB ? '' : `<button class="opt" data-act="open-tab">${I.external}<span>${esc(t('openInTab'))}</span>${I.chevron}</button>`}
+      </div>
     </section>
     <footer class="about">
-      <span>Glint ${esc(ext.runtime.getManifest().version)}</span> ·
-      <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a> ·
-      <span>${esc(t('openSource'))}</span>
+      <span>Glint ${esc(ext.runtime.getManifest().version)}</span><i></i><a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a><i></i><span>${esc(t('openSource'))}</span>
     </footer>
   </main>`;
 }
@@ -481,33 +494,33 @@ function viewBackup() {
   const firefoxPopup = isFirefox && !IN_TAB;
   return header(t('importExport')) + `<main class="scroll pad settings">
     <section class="group">
-      <h2>${I.upload}<span>${esc(t('import'))}</span></h2>
-      <p class="muted small">${esc(t('importFormats'))}</p>
+      <h2>${esc(t('import'))}</h2>
       ${firefoxPopup
         ? `<button class="btn wide" data-act="open-tab" data-hash="backup">${I.external}<span>${esc(t('chooseFileInTab'))}</span></button>`
         : `<label class="drop small" id="import-drop"><input type="file" id="import-file" accept=".json,.txt,.2fas,.csv,image/*,application/json,text/plain" multiple hidden>
             <div class="drop-icon">${I.upload}</div><strong>${esc(t('chooseFile'))}</strong><span class="muted">${esc(t('dropFileText'))}</span></label>`}
-      <button class="btn wide ghost" data-act="go-add-text">${I.text}<span>${esc(t('pasteText'))}</span></button>
+      <p class="hint">${esc(t('importFormats'))}</p>
+      <button class="link" data-act="go-add-text">${esc(t('pasteText'))}</button>
     </section>
     <section class="group">
-      <h2>${I.download}<span>${esc(t('export'))}</span></h2>
-      <div class="export-list">
-        <button class="export-item" data-act="export" data-fmt="glint-enc">${I.lock}<div><strong>${esc(t('exportEncrypted'))}</strong><span>${esc(t('exportEncryptedHelp'))}</span></div><em class="tag ok">${esc(t('recommended'))}</em></button>
-        <button class="export-item" data-act="export" data-fmt="google">${I.qr}<div><strong>${esc(t('exportGoogle'))}</strong><span>${esc(t('exportGoogleHelp'))}</span></div></button>
-        <button class="export-item" data-act="export" data-fmt="glint">${I.database}<div><strong>${esc(t('exportPlain'))}</strong><span>${esc(t('exportPlainHelp'))}</span></div></button>
-        <button class="export-item" data-act="export" data-fmt="aegis">${I.shield}<div><strong>Aegis (JSON)</strong><span>${esc(t('exportAegisHelp'))}</span></div></button>
-        <button class="export-item" data-act="export" data-fmt="uri">${I.text}<div><strong>otpauth:// (TXT)</strong><span>${esc(t('exportUriHelp'))}</span></div></button>
+      <h2>${esc(t('export'))}</h2>
+      <div class="menu export-list">
+        <button class="export-item" data-act="export" data-fmt="glint-enc">${I.lock}<div><strong>${esc(t('exportEncrypted'))}</strong><span>${esc(t('exportEncryptedHelp'))}</span></div><em class="tag">${esc(t('recommended'))}</em></button>
+        <button class="export-item" data-act="export" data-fmt="google">${I.qr}<div><strong>${esc(t('exportGoogle'))}</strong><span>${esc(t('exportGoogleHelp'))}</span></div>${I.chevron}</button>
+        <button class="export-item" data-act="export" data-fmt="glint">${I.file}<div><strong>${esc(t('exportPlain'))}</strong><span>${esc(t('exportPlainHelp'))}</span></div>${I.chevron}</button>
+        <button class="export-item" data-act="export" data-fmt="aegis">${I.shield}<div><strong>Aegis (JSON)</strong><span>${esc(t('exportAegisHelp'))}</span></div>${I.chevron}</button>
+        <button class="export-item" data-act="export" data-fmt="uri">${I.text}<div><strong>otpauth:// (TXT)</strong><span>${esc(t('exportUriHelp'))}</span></div>${I.chevron}</button>
       </div>
-      <form id="export-pass" class="form compact" hidden>
+      <form id="export-pass" class="form compact boxed" hidden>
         <p class="muted small">${esc(t('exportPasswordHelp'))}</p>
         <input type="password" name="p1" placeholder="${esc(t('backupPassword'))}" autocomplete="new-password" minlength="6">
         <input type="password" name="p2" placeholder="${esc(t('repeatPassword'))}" autocomplete="new-password">
-        <button class="btn small primary" type="submit">${I.download}<span>${esc(t('download'))}</span></button>
+        <div class="btn-row"><button class="btn small primary" type="submit">${I.download}<span>${esc(t('download'))}</span></button></div>
       </form>
-      <p class="warn small">${esc(t('plainWarning'))}</p>
+      <p class="hint">${esc(t('plainWarning'))}</p>
     </section>
-    <section class="group danger-zone">
-      <button class="btn wide danger ghost" data-act="wipe">${I.trash}<span>${esc(t('deleteAll'))}</span></button>
+    <section class="group">
+      <button class="btn wide danger" data-act="wipe">${I.trash}<span>${esc(t('deleteAll'))}</span></button>
     </section>
   </main>`;
 }
@@ -545,10 +558,7 @@ function tick() {
       if (ringEl) {
         const left = remainingSeconds(a.period, now);
         const frac = left / a.period;
-        const fg = ringEl.querySelector('.ring-fg');
-        const circ = 2 * Math.PI * 9;
-        fg.style.strokeDashoffset = String(circ * (1 - frac));
-        ringEl.querySelector('.ring-text').textContent = Math.ceil(left);
+        ringEl.querySelector('.ring-fg').style.strokeDashoffset = String(-100 * (1 - frac));
         ringEl.closest('.card')?.classList.toggle('expiring', left <= 5);
       }
     }

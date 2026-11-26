@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Toolbar sizes (16 and 32 px): heavier strokes, snapped to the pixel grid. -->
+  <rect width="16" height="16" rx="4" fill="#1B1A19"/>
+  <path d="M13.12 10A5.5 5.5 0 1 1 8 2.5V4.75A3.25 3.25 0 1 0 10.56 10Z" fill="#F4F2EC"/>
+  <path d="M8 7H13.41A5.5 5.5 0 0 1 13.41 9H8Z" fill="#FFA31A"/>
+</svg>

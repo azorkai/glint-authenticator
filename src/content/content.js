@@ -187,7 +187,9 @@
   }
 
   // ---------- inline chip ---------------------------------------------------
-  const LOGO_PATH = 'M12 3.5c.8 5 3.2 7.7 8.5 8.5-5.3.8-7.7 3.2-8.5 8.5-.8-5.3-3.2-7.7-8.5-8.5 5.3-.8 7.7-3.5 8.5-8.5z';
+  // The Glint mark on a 24 grid: countdown ring, and the bar that carries the accent.
+  const LOGO_PATH = 'M20.41 15.2A9 9 0 1 1 12 3V6.5A5.5 5.5 0 1 0 16.47 15.2Z';
+  const LOGO_BAR = 'M12 10.3H20.84A9 9 0 0 1 20.84 13.7H12Z';
 
   function removeChip() {
     chip?.host.remove();
@@ -211,33 +213,39 @@
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('width', '14');
     svg.setAttribute('height', '14');
-    const path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', LOGO_PATH);
-    path.setAttribute('fill', 'currentColor');
-    svg.append(path);
+    for (const [d, fill] of [[LOGO_PATH, '#f4f2ec'], [LOGO_BAR, '#ffa31a']]) {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', fill);
+      svg.append(path);
+    }
     return svg;
   }
 
+  // The button is the app icon in miniature; the menu is a plain list. No effects:
+  // this runs inside other people's pages and should look like a quiet native control.
   function chipStyles(dark) {
+    const c = dark
+      ? { bg: '#1c1c1a', text: '#eeece7', sub: '#a5a199', dim: '#8a867f', line: 'rgba(255,255,255,.14)', hover: 'rgba(255,255,255,.08)', warn: '#e2b04a', shadow: '.45' }
+      : { bg: '#ffffff', text: '#1b1a18', sub: '#68655f', dim: '#86827b', line: 'rgba(27,26,24,.16)', hover: 'rgba(27,26,24,.06)', warn: '#8f5e00', shadow: '.14' };
     return `
       :host{all:initial}
-      .b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:8px;cursor:pointer;
-        color:#fff;background:linear-gradient(135deg,#8b7bff,#4f8cff);box-shadow:0 2px 10px rgba(80,70,220,.35);
-        transition:transform .15s ease, box-shadow .15s ease}
-      .b:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(80,70,220,.5)}
-      .m{position:absolute;top:calc(100% + 6px);right:0;min-width:230px;max-width:300px;padding:6px;border-radius:12px;
-        font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-        background:${dark ? 'rgba(24,24,32,.96)' : 'rgba(255,255,255,.98)'};color:${dark ? '#eceaf5' : '#1d1b26'};
-        border:1px solid ${dark ? 'rgba(255,255,255,.08)' : 'rgba(20,20,40,.08)'};
-        box-shadow:0 12px 40px rgba(10,10,30,.25);backdrop-filter:blur(12px);display:none}
-      .m.o{display:block;animation:in .14s ease-out}
-      @keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-      .h{padding:6px 8px 4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
-      .i{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer}
-      .i:hover,.i:focus-visible{background:${dark ? 'rgba(255,255,255,.07)' : 'rgba(80,70,220,.08)'}}
-      .i b{font-weight:600}.i span{opacity:.65;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .w{font-size:11px;color:#e0a100;margin-top:2px}
-      .n{padding:8px 10px;opacity:.75}`;
+      .b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:6px;cursor:pointer;
+        background:#1b1a19;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .12s ease}
+      .b:hover{background:#2e2d2a}
+      .b:focus-visible{outline:2px solid #ffa31a;outline-offset:2px}
+      .m{position:absolute;top:calc(100% + 6px);right:0;min-width:220px;max-width:300px;padding:4px;border-radius:10px;
+        font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;
+        background:${c.bg};color:${c.text};border:1px solid ${c.line};
+        box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,${c.shadow});display:none}
+      .m.o{display:block}
+      .h{padding:6px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:${c.dim}}
+      .i{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;padding:6px 8px;border-radius:6px;cursor:pointer}
+      .i:hover,.i:focus-visible{background:${c.hover}}
+      .i b{font-weight:600}
+      .i span{font-size:12px;color:${c.sub};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .w{font-size:11.5px;color:${c.warn};margin-top:2px}
+      .n{padding:4px 8px 8px;color:${c.sub}}`;
   }
 
   function placeChip() {

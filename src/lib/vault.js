@@ -22,7 +22,7 @@ export const KDF_ITERATIONS = 600000;
 
 export const DEFAULT_SETTINGS = {
   theme: 'auto', // auto | dark | light
-  accent: 'iris', // iris | ocean | mint | sunset | rose
+  accent: 'amber', // amber | moss | sky | rose | graphite
   autoLockMinutes: 15, // 0 = never (only when the browser closes)
   autofill: 'suggest', // auto | suggest | off
   inlineIcon: true,

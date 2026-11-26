@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-8b7bff"></a>
-  <img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-4f8cff">
-  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-34e0b0">
-  <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-ffa24c">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-1b1a19"></a>
+  <img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-1b1a19">
+  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-1b1a19">
+  <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-1b1a19">
 </p>
 
 ---
@@ -42,7 +42,8 @@
 - No servers, no analytics, no remote code, no network requests at all.
 - Web pages never see your secrets: content scripts only get account *names* for the current site, and a code when you ask for one.
 
-**Looks good**
+**Quiet, readable interface**
+- Codes set in a monospaced face with a slashed zero, grouped for reading; a small ring shows the time left.
 - Light and dark themes, five accent colors, compact mode, blur-until-hover, next-code preview, drag & drop ordering, pinning, search-as-you-type.
 - English and Turkish UI (contributions welcome).
 
@@ -85,6 +86,7 @@ src/
     migration.js         Google Authenticator otpauth-migration (protobuf)
     match.js / brands.js which accounts belong to which site
   vendor/                jsQR (Apache-2.0), qrcode-generator (MIT), unmodified
+  fonts/                 Hanken Grotesk, Red Hat Mono (SIL OFL 1.1), unmodified, loaded locally
 test/
   unit/                  node:test unit tests (RFC 4226/6238 vectors, importers, crypto)
   e2e/                   Playwright test that loads the real extension
@@ -95,7 +97,8 @@ npm test            # unit tests, no install needed (Node 20+)
 npm install         # only needed for the e2e test / icon rendering
 npm run build
 npm run e2e         # loads dist/chrome in headless Chromium and walks through every feature
-node scripts/icons.mjs   # re-render PNG icons from assets/icon.svg
+node scripts/icons.mjs   # re-render PNG icons from assets/icon.svg and assets/icon-small.svg
+node scripts/hero.mjs    # re-render docs/hero.png from the built extension
 ```
 
 The e2e test runs a local web server, maps `github.com` to it, and checks scanning, autofill (normal and split inputs), the phishing guard, encryption, lock/unlock, backups and the Google export QR round-trip. Screenshots go to `test/e2e/out/`.
@@ -115,7 +118,7 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Bundled third-party code: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0, `src/vendor/jsQR.LICENSE`) and [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, license header in the file).
+[MIT](LICENSE). Bundled third-party code: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0, `src/vendor/jsQR.LICENSE`) and [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, license header in the file). Bundled fonts: [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) and [Red Hat Mono](https://github.com/RedHatOfficial/RedHatFont), both under the SIL Open Font License 1.1 (`src/fonts/*-OFL.txt`).
 
 ---
 

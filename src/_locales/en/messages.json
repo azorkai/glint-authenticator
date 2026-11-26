@@ -107,6 +107,9 @@
   "nextCode": {
     "message": "Next code"
   },
+  "fill": {
+    "message": "Fill"
+  },
   "fillOnPage": {
     "message": "Fill on this page"
   },
