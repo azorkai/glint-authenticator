@@ -1,6 +1,6 @@
 // Renders store listing images into store/images from the screenshots in docs/.
 // Usage: node scripts/store-assets.mjs   (needs the dev dependency playwright)
-// Output: five 1280x800 screenshots, a 440x280 small tile and a 1400x560 marquee tile.
+// Output: five 1280x800 screenshots, a 300x300 logo, a 440x280 small tile and a 1400x560 marquee tile.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,6 +75,10 @@ const pages = {
   '5-settings.png': slide('Quiet and <em>readable</em>.',
     'Light and dark themes, five accents, compact mode, blur until hover, next-code preview. Imports Aegis, 2FAS, andOTP, Bitwarden and more.',
     shot('docs/screenshots/settings.png')),
+  'logo-300.png': {
+    w: 300, h: 300, transparent: true,
+    html: `<div style="width:300px;height:300px">${mark.replace('<svg ', '<svg width="300" height="300" ')}</div>`,
+  },
   'tile-440x280.png': {
     w: 440, h: 280,
     html: `<div class="tile"><div class="row">${mark}<b>Glint</b></div><p>Private 2FA codes in your browser, filled on the right site.</p></div>`,
@@ -89,9 +93,9 @@ const browser = await chromium.launch({ channel: 'chromium', headless: true });
 try {
   for (const [name, p] of Object.entries(pages)) {
     const page = await browser.newPage({ viewport: { width: p.w, height: p.h }, deviceScaleFactor: 1 });
-    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style><body class="${p.dark ? 'dark' : ''}">${p.html}</body>`);
+    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style><body class="${p.dark ? 'dark' : ''}"${p.transparent ? ' style="background:transparent"' : ''}>${p.html}</body>`);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(out, name) });
+    await page.screenshot({ path: path.join(out, name), omitBackground: !!p.transparent });
     await page.close();
     console.log('wrote', path.relative(root, path.join(out, name)));
   }
