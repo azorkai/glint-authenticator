@@ -4,7 +4,7 @@ Text and images used for the Chrome Web Store, Microsoft Edge Add-ons and Firefo
 Images: `store/images/` (rendered by `node scripts/store-assets.mjs`). Packages: `npm run build` → `dist/*.zip`.
 
 - **Name:** Glint Authenticator
-- **Category:** Productivity (Chrome, Edge) · Privacy & Security (Firefox)
+- **Category:** Privacy & Security (Chrome) · Productivity (Edge) · Privacy & Security (Firefox)
 - **Homepage / support:** https://github.com/azorkai/glint-authenticator
 - **Privacy policy:** https://github.com/azorkai/glint-authenticator/blob/main/PRIVACY.md
 - **License:** MIT
@@ -20,7 +20,7 @@ Glint is a private, open-source two-factor authenticator (TOTP) that lives in yo
 ADD ACCOUNTS IN SECONDS
 • Scan the page you are on: open a site's "enable 2FA" page and click Scan. The screenshot is decoded on your device.
 • Drop, pick or paste (Ctrl+V) screenshots and photos. Several QR codes in one image are all found.
-• Google Authenticator transfer QR codes are decoded into all of their accounts at once.
+• Account transfer QR codes that hold several accounts are added in one go.
 • Manual entry: TOTP, HOTP, Steam Guard, SHA-1/256/512, 6–8 digits, custom period.
 
 SMART, PHISHING-AWARE AUTOFILL
@@ -29,8 +29,8 @@ SMART, PHISHING-AWARE AUTOFILL
 • Codes are filled automatically only on sites you approved or known domains of the service. Look-alike domains are never filled automatically.
 
 IMPORT & EXPORT
-• Import Glint, Aegis, 2FAS, andOTP, Bitwarden, Google Authenticator, Ente, Proton and any otpauth:// list. The format is detected automatically and duplicates are skipped.
-• Export password-encrypted backups, QR codes for your phone, Aegis JSON or a plain otpauth:// list.
+• Import backups from other authenticator apps or a list of otpauth:// links. The format is detected automatically and duplicates are skipped.
+• Export password-encrypted backups, QR codes for your phone or a plain otpauth:// list.
 
 PRIVATE BY DESIGN
 • Optional master password: AES-256-GCM with PBKDF2-SHA256 (600,000 iterations) and auto-lock.
@@ -46,11 +46,15 @@ Source code: https://github.com/azorkai/glint-authenticator
 Glint, tarayıcında çalışan, tamamen çevrimdışı, açık kaynak bir iki adımlı doğrulama (TOTP) uygulamasıdır.
 
 • Bulunduğun sayfadaki QR kodu tek tıkla tara; ekran görüntüsünü ya da fotoğrafı bırak, yapıştır. Görsel cihazında çözülür.
-• Google Authenticator aktarım QR kodlarındaki bütün hesapları tek seferde ekler.
+• Birden çok hesap taşıyan aktarım QR kodlarındaki bütün hesapları tek seferde ekler.
 • Kodu doğru siteye kendisi doldurur; benzer görünen sahte alan adlarına otomatik doldurma yapmaz.
-• Glint, Aegis, 2FAS, andOTP, Bitwarden, Google Authenticator, Ente, Proton yedeklerini içe aktarır; şifreli yedek, telefon için QR, Aegis JSON ve otpauth:// listesi olarak dışa aktarır.
+• Başka doğrulama uygulamalarının yedeklerini içe aktarır; şifreli yedek, telefon için QR ve otpauth:// listesi olarak dışa aktarır.
 • İsteğe bağlı ana parola: AES-256-GCM, PBKDF2-SHA256 (600.000 tur), otomatik kilit.
 • Sunucu yok, hesap yok, analiz yok, ağ isteği yok.
+
+## Store review notes
+
+- Chrome Web Store rejected the first submission for keyword spam (reference "Yellow Argon"): the description listed the names of other authenticator apps. The description and screenshot 5 no longer name other apps; keep it that way.
 
 ## Permission justifications (Chrome Web Store)
 

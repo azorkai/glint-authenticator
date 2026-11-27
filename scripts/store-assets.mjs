@@ -67,13 +67,14 @@ const pages = {
     html: `<div class="wide"><div class="copy"><h1>Fills the code on the <em>right</em> site.</h1><p>Look-alike domains are never filled automatically, only suggested with a warning.</p></div><div class="crop">${shot('docs/screenshots/inline-fill.png')}</div></div>`,
   },
   '3-add.png': slide('Add from a QR on screen or <em>any image</em>.',
-    'Scan the page you are on, drop or paste a screenshot, or import a Google Authenticator transfer QR. Decoded on your device.',
+    'Scan the page you are on, drop or paste a screenshot, or import an account transfer QR. Decoded on your device.',
     shot('docs/screenshots/add-image.png')),
   '4-private.png': slide('Encrypted, offline, <em>yours</em>.',
-    'Optional master password with AES-256-GCM and auto-lock. Encrypted backups, Aegis export and QR codes for your phone. No servers, no tracking.',
-    `<div class="pair">${shot('docs/screenshots/locked.png', 'style="width:300px"')}${shot('docs/screenshots/backup.png', 'style="width:300px"')}</div>`, true),
+    'Optional master password with AES-256-GCM and auto-lock. Encrypted backups and QR codes for your phone. No servers, no tracking.',
+    // Only the lock screen: the backup screen lists other apps' names, which the Chrome Web Store reads as keyword spam.
+    shot('docs/screenshots/locked.png', 'style="width:380px"'), true),
   '5-settings.png': slide('Quiet and <em>readable</em>.',
-    'Light and dark themes, five accents, compact mode, blur until hover, next-code preview. Imports Aegis, 2FAS, andOTP, Bitwarden and more.',
+    'Light and dark themes, five accents, compact mode, blur until hover, next-code preview. Imports backups from other authenticator apps.',
     shot('docs/screenshots/settings.png')),
   'logo-300.png': {
     w: 300, h: 300, transparent: true,
