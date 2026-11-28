@@ -24,6 +24,6 @@ Keeping the second factor in the same browser as your passwords reduces the prot
 
 ## Hardening notes
 
-- Manifest V3, strict CSP (`script-src 'self'`), no remote code, no `eval`, no network requests.
-- The only third-party code is vendored and unmodified: jsQR 1.4.0 and qrcode-generator 1.4.4.
+- Manifest V3, strict CSP (`script-src 'self'`), no remote code, no `eval`. The only network requests are optional logo downloads from a service's own website (no cookies, no referrer); they are stored only as small base64 images, rendered through `<img>` and never executed.
+- The only third-party code is vendored and unmodified: jsQR 1.4.0 and qrcode-generator 1.4.4. Built-in brand logos are SVG path data from Simple Icons (CC0).
 - Auto-fill never submits forms.

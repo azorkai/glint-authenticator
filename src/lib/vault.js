@@ -30,6 +30,7 @@ export const DEFAULT_SETTINGS = {
   showNextCode: true,
   copyOnFill: false,
   density: 'comfortable', // comfortable | compact
+  siteIcons: true, // fetch logos from each service's own website
 };
 
 const local = () => ext.storage.local;

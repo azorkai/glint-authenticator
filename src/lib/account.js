@@ -14,6 +14,9 @@
 //   domains: string[],              // sites where this code may be autofilled
 //   tags: string[],
 //   pinned: boolean,
+//   icon: string,                   // cached logo from the service's site (data: URL) or ''
+//   iconAt: number,                 // when the logo was last fetched or tried (0 = never)
+//   iconFrom: string,               // the domain the logo came from (refetched if it changes)
 //   createdAt: number,
 //   updatedAt: number
 // }
@@ -55,9 +58,19 @@ export function normalizeAccount(input) {
       : [],
     tags: Array.isArray(input.tags) ? input.tags.map(String) : [],
     pinned: !!input.pinned,
+    icon: cleanIcon(input.icon),
+    iconAt: Math.max(0, parseInt(input.iconAt, 10) || 0),
+    iconFrom: String(input.iconFrom || '').toLowerCase().slice(0, 253),
     createdAt: input.createdAt || now,
     updatedAt: input.updatedAt || now,
   };
+}
+
+// Only small base64 images are kept; anything else (remote URLs, scripts) is dropped.
+const ICON_RE = /^data:image\/(?:png|svg\+xml|jpeg|webp|gif|x-icon);base64,[A-Za-z0-9+/=]+$/;
+function cleanIcon(v) {
+  const s = typeof v === 'string' ? v : '';
+  return s.length <= 120000 && ICON_RE.test(s) ? s : '';
 }
 
 /** Parse an otpauth:// URI into a normalized account. Throws on invalid input. */

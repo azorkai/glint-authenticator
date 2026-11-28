@@ -6,7 +6,7 @@
 
 <p align="center">
   A beautiful, private, open-source 2FA (TOTP) authenticator for <b>Chrome, Edge, Brave, Opera and Firefox</b>.<br>
-  Smart autofill · QR codes from your screen or images · painless import &amp; export · works fully offline.
+  Smart autofill · QR codes from your screen or images · painless import &amp; export · logos for your accounts · works offline.
 </p>
 
 <p align="center">
@@ -39,7 +39,8 @@
 
 **Private by design**
 - Optional master password: AES-256-GCM, key derived with PBKDF2-SHA256 (600,000 iterations), auto-lock.
-- No servers, no analytics, no remote code, no network requests at all.
+- No servers, no analytics, no remote code. Your secrets never leave the browser.
+- Service logos: about 70 well-known brands are built in as vector icons; for the rest Glint asks the service's own website for its icon once (no cookies, no third-party icon service). One switch turns this off and makes Glint fully offline.
 - Web pages never see your secrets: content scripts only get account *names* for the current site, and a code when you ask for one.
 
 **Quiet, readable interface**
@@ -85,6 +86,8 @@ src/
     exporters.js         backups and exports
     migration.js         Google Authenticator otpauth-migration (protobuf)
     match.js / brands.js which accounts belong to which site
+    site-icon.js         logo from the service's own website (optional)
+    logos.js             built-in brand logos, generated from Simple Icons (CC0) by scripts/build-logos.mjs
   vendor/                jsQR (Apache-2.0), qrcode-generator (MIT), unmodified
   fonts/                 Hanken Grotesk, Red Hat Mono (SIL OFL 1.1), unmodified, loaded locally
 test/
@@ -98,6 +101,7 @@ npm install         # only needed for the e2e test / icon rendering
 npm run build
 npm run e2e         # loads dist/chrome in headless Chromium and walks through every feature
 node scripts/icons.mjs   # re-render PNG icons from assets/icon.svg and assets/icon-small.svg
+npm run logos            # regenerate src/lib/logos.js after adding brands to brands.js
 node scripts/hero.mjs    # re-render docs/hero.png from the built extension
 ```
 
@@ -106,7 +110,7 @@ The e2e test runs a local web server, maps `github.com` to it, and checks scanni
 ## Security
 
 See [SECURITY.md](SECURITY.md) for the threat model and how to report a vulnerability.
-In short: an authenticator in the same browser as your passwords is a trade-off. Glint keeps it as safe as practical (encryption at rest, auto-lock, strict site scoping, no network), but for your most critical accounts consider keeping a second factor on another device.
+In short: an authenticator in the same browser as your passwords is a trade-off. Glint keeps it as safe as practical (encryption at rest, auto-lock, strict site scoping, no servers), but for your most critical accounts consider keeping a second factor on another device.
 
 ## Privacy
 

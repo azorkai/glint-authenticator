@@ -350,6 +350,12 @@
   "inlineIcon": {
     "message": "Kod alanlarında düğme göster"
   },
+  "siteIcons": {
+    "message": "Logoları servislerin sitesinden al"
+  },
+  "siteIconsHelp": {
+    "message": "Bilinen servislerin logoları eklentide hazır gelir. Kalanlar için Glint simgeyi bir kez servisin kendi sitesinden ister ve hesapla birlikte saklar. Çerez gönderilmez, araya üçüncü bir taraf girmez. Glint'i tamamen çevrimdışı tutmak için kapat."
+  },
   "shortcutHelp": {
     "message": "Kısayol: Alt+Shift+F geçerli sitenin kodunu doldurur. Alt+Shift+G Glint'i açar."
   },

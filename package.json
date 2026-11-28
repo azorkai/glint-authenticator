@@ -8,12 +8,14 @@
   "scripts": {
     "test": "node --test \"test/unit/*.test.mjs\"",
     "build": "node scripts/build.mjs",
+    "logos": "node scripts/build-logos.mjs",
     "e2e": "node test/e2e/run.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "simple-icons": "16.38.1"
   }
 }

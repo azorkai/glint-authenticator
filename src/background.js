@@ -1,11 +1,53 @@
 // Background worker: answers content-script requests (only for accounts matching the
 // requesting frame's own site), handles the context menu, keyboard shortcut and auto-lock.
 import { ext, t } from './lib/browser.js';
-import { loadAccounts, getSettings, getStatus, enforceAutoLock, touch, updateAccount } from './lib/vault.js';
+import { loadAccounts, saveAccounts, getSettings, getStatus, enforceAutoLock, touch, updateAccount } from './lib/vault.js';
 import { matchAccounts, matchLevel } from './lib/match.js';
 import { generateCode, remainingSeconds } from './lib/otp.js';
+import { iconDomain, iconDue, fetchSiteIcon } from './lib/site-icon.js';
+import { brandKey } from './lib/brands.js';
+import { LOGOS } from './lib/logos.js';
 
 const MENU_ID = 'glint-fill';
+
+// Logo fetching: one run at a time, each domain fetched once per run.
+let iconRun = null;
+
+async function refreshIcons() {
+  const settings = await getSettings();
+  if (!settings.siteIcons) return {};
+  const accounts = await accountsOrNull();
+  if (!accounts) return {};
+  const now = Date.now();
+  const due = accounts.filter((a) => iconDue(a, now));
+  // Domains whose accounts already have a bundled vector logo only take a sharp site icon.
+  const hasLogo = new Set(due.filter((a) => LOGOS[brandKey(a)]).map(iconDomain));
+  const queue = [...new Set(due.map(iconDomain))];
+  const found = new Map(); // domain -> data URL ('' when the site had none)
+  const worker = async () => {
+    for (let d = queue.shift(); d; d = queue.shift()) {
+      const img = await fetchSiteIcon(d).catch(() => null);
+      found.set(d, img && (img.size >= 64 || !hasLogo.has(d)) ? img.data : '');
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  if (!found.size) return {};
+  // One read-modify-write at the end keeps edits made in the meantime and
+  // re-renders the popup once instead of once per site.
+  const fresh = await accountsOrNull();
+  if (!fresh) return {};
+  const updates = {};
+  const at = Date.now();
+  for (const a of fresh) {
+    const d = iconDomain(a);
+    if (!found.has(d) || !iconDue(a, now)) continue;
+    const patch = { icon: found.get(d), iconAt: at, iconFrom: d };
+    Object.assign(a, patch);
+    updates[a.id] = patch;
+  }
+  if (Object.keys(updates).length) await saveAccounts(fresh);
+  return updates;
+}
 
 // tabId -> { frameId, score, url } of the best OTP field reported by content scripts.
 const candidates = new Map();
@@ -152,6 +194,11 @@ async function handleMessage(msg, sender) {
       const { code } = await codeFor(account);
       const res = await fillTab(msg.tabId, code);
       return { ...(res || { filled: false }), code };
+    }
+    case 'popup:icons': {
+      if (!fromExtensionPage) return null;
+      iconRun ??= refreshIcons().finally(() => (iconRun = null));
+      return { updates: await iconRun };
     }
     case 'popup:has-field': {
       if (!fromExtensionPage) return null;

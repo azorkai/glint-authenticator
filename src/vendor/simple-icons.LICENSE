@@ -1,0 +1,10 @@
+Simple Icons (https://simpleicons.org, https://github.com/simple-icons/simple-icons)
+
+The brand icon paths in src/lib/logos.js are generated from the "simple-icons" npm
+package and are dedicated to the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/).
+
+Trademark notice: the logos and brand names are the property of their respective
+owners. They are used here only to identify the services whose accounts a user
+has added; their inclusion does not imply any affiliation with or endorsement by
+those owners. Their use is subject to each owner's brand guidelines.

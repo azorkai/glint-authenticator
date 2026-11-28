@@ -91,6 +91,16 @@ export const BRANDS = {
   hepsiburada: { d: ['hepsiburada.com'], c: '#FF6000' },
   turkiye: { d: ['turkiye.gov.tr'], c: '#E30A17' },
   edevlet: { d: ['turkiye.gov.tr'], c: '#E30A17' },
+  mexc: { d: ['mexc.com'], c: '#1972E2' },
+  gateio: { d: ['gate.io', 'gate.com'], c: '#2354E6' },
+  htx: { d: ['htx.com'], c: '#1B5AFE' },
+  bitget: { d: ['bitget.com'], c: '#00F0FF' },
+  cryptomus: { d: ['cryptomus.com'], c: '#111111' },
+  iproyal: { d: ['iproyal.com'], c: '#2D2DE5' },
+  dodopayments: { d: ['dodopayments.com'], c: '#111111' },
+  bitskins: { d: ['bitskins.com'], c: '#1D2333' },
+  propellerads: { d: ['propellerads.com'], c: '#1A6CFF' },
+  propeller: { d: ['propellerads.com'], c: '#1A6CFF' },
 };
 
 export function normalizeIssuer(name) {
@@ -104,4 +114,16 @@ export function normalizeIssuer(name) {
 
 export function brandFor(issuer) {
   return BRANDS[normalizeIssuer(issuer)] || null;
+}
+
+/**
+ * The BRANDS key for an account, or ''. Falls back to the first word of the label
+ * for entries saved without an issuer ("MEXC(jo***e@gmail.com)").
+ */
+export function brandKey(account) {
+  const byIssuer = normalizeIssuer(account?.issuer);
+  if (BRANDS[byIssuer]) return byIssuer;
+  if (account?.issuer) return '';
+  const word = normalizeIssuer(String(account?.label || '').trim().split(/[\s(:@/|,-]/)[0]);
+  return BRANDS[word] ? word : '';
 }

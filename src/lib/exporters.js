@@ -7,7 +7,9 @@ import { encryptJson } from './crypto-box.js';
  * With `password` the account list is encrypted: {format, version, encrypted: true, kdf, cipher, data}.
  * `iterations` lowers the PBKDF2 cost (tests only). Always returns a Promise.
  */
-export async function exportGlintJson(accounts, { password, iterations } = {}) {
+export async function exportGlintJson(list, { password, iterations } = {}) {
+  // Cached logos are re-fetched on demand; keep backups small.
+  const accounts = list.map(({ icon, iconAt, iconFrom, ...a }) => a);
   if (password) {
     const opts = iterations ? { iterations } : undefined;
     const box = await encryptJson({ accounts }, password, opts);

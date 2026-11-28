@@ -350,6 +350,12 @@
   "inlineIcon": {
     "message": "Show button in code fields"
   },
+  "siteIcons": {
+    "message": "Fetch logos from service websites"
+  },
+  "siteIconsHelp": {
+    "message": "Logos of well-known services are built in. For the rest, Glint asks each service's own website for its icon once and stores it with the account. No cookies are sent and no third party is involved; turn this off to keep Glint fully offline."
+  },
   "shortcutHelp": {
     "message": "Shortcut: Alt+Shift+F fills the code for the current site. Alt+Shift+G opens Glint."
   },

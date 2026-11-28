@@ -291,6 +291,18 @@ svg { flex: none; }
   background: color-mix(in oklab, var(--c) 15%, transparent);
   color: color-mix(in oklab, var(--c) 58%, var(--text));
 }
+/* Bundled vector logo: the brand mark in the tile's text colour. */
+.avatar.glyph svg { width: 56%; height: 56%; fill: currentColor; }
+.avatar.glyph:not(.tinted) { color: var(--text); }
+/* Logo from the service's site. Raster icons come pre-padded when transparent;
+   SVGs get the same margin here. A light tile keeps dark marks readable in dark mode. */
+.avatar.logo {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06);
+}
+.avatar.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.avatar.logo img[src^="data:image/svg"] { padding: 12%; }
 .meta { flex: 1; min-width: 0; }
 .issuer { font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .issuer.big { font-size: 15px; line-height: 20px; letter-spacing: -.01em; }

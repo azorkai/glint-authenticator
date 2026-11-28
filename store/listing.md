@@ -15,7 +15,7 @@ Private, open-source 2FA authenticator. Fills codes on the right site, scans QR 
 
 ## Description (English)
 
-Glint is a private, open-source two-factor authenticator (TOTP) that lives in your browser and works fully offline.
+Glint is a private, open-source two-factor authenticator (TOTP) that lives in your browser and keeps your secrets on your device.
 
 ADD ACCOUNTS IN SECONDS
 • Scan the page you are on: open a site's "enable 2FA" page and click Scan. The screenshot is decoded on your device.
@@ -34,7 +34,8 @@ IMPORT & EXPORT
 
 PRIVATE BY DESIGN
 • Optional master password: AES-256-GCM with PBKDF2-SHA256 (600,000 iterations) and auto-lock.
-• No servers, no accounts, no analytics, no network requests.
+• No servers, no accounts, no analytics. Your secrets never leave the browser.
+• Service logos: well-known brands are built in; others are fetched once from the service's own website. One switch makes Glint fully offline.
 • Web pages never see your secrets.
 
 Light and dark themes, five accent colors, compact mode, blur until hover, next-code preview, pinning and drag & drop ordering. English and Turkish.
@@ -43,14 +44,15 @@ Source code: https://github.com/azorkai/glint-authenticator
 
 ## Açıklama (Türkçe)
 
-Glint, tarayıcında çalışan, tamamen çevrimdışı, açık kaynak bir iki adımlı doğrulama (TOTP) uygulamasıdır.
+Glint, tarayıcında çalışan, gizli anahtarlarını cihazından çıkarmayan, açık kaynak bir iki adımlı doğrulama (TOTP) uygulamasıdır.
 
 • Bulunduğun sayfadaki QR kodu tek tıkla tara; ekran görüntüsünü ya da fotoğrafı bırak, yapıştır. Görsel cihazında çözülür.
 • Birden çok hesap taşıyan aktarım QR kodlarındaki bütün hesapları tek seferde ekler.
 • Kodu doğru siteye kendisi doldurur; benzer görünen sahte alan adlarına otomatik doldurma yapmaz.
 • Başka doğrulama uygulamalarının yedeklerini içe aktarır; şifreli yedek, telefon için QR ve otpauth:// listesi olarak dışa aktarır.
 • İsteğe bağlı ana parola: AES-256-GCM, PBKDF2-SHA256 (600.000 tur), otomatik kilit.
-• Sunucu yok, hesap yok, analiz yok, ağ isteği yok.
+• Sunucu yok, hesap yok, analiz yok; gizli anahtarların tarayıcıdan çıkmaz.
+• Servis logoları: bilinen markalar eklentide hazır, kalanlar bir kez servisin kendi sitesinden alınır. Tek anahtarla tamamen çevrimdışı çalışır.
 
 ## Store review notes
 
@@ -63,6 +65,6 @@ Glint, tarayıcında çalışan, tamamen çevrimdışı, açık kaynak bir iki a
 - **scripting:** inserts the fill script into a tab when the user asks to fill a code there and it was not loaded yet.
 - **contextMenus:** adds "Fill 2FA code" to the right-click menu.
 - **alarms:** locks the vault after the chosen idle time.
-- **Host permission (all sites):** detects one-time-code fields on the sites where the user logs in and fills the code. No page content is sent anywhere.
+- **Host permission (all sites):** detects one-time-code fields on the sites where the user logs in and fills the code, and (optional setting) downloads a service's logo from its own website. No page content or user data is sent anywhere.
 - **Remote code:** none. All code is in the package.
 - **Data usage:** collects no user data.

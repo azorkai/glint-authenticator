@@ -3,7 +3,9 @@ import * as vault from '../lib/vault.js';
 import { normalizeAccount, buildOtpauthUri } from '../lib/account.js';
 import { generateCode, generateNextCode, remainingSeconds } from '../lib/otp.js';
 import { matchAccounts, matchLevel, hostOf, domainToRemember } from '../lib/match.js';
-import { brandFor } from '../lib/brands.js';
+import { brandFor, brandKey } from '../lib/brands.js';
+import { LOGOS } from '../lib/logos.js';
+import { iconDomain, iconDue } from '../lib/site-icon.js';
 import { importFromText, mergeAccounts } from '../lib/importers.js';
 import { exportGlintJson, exportOtpauthText, exportAegisJson } from '../lib/exporters.js';
 import { buildMigrationUris } from '../lib/migration.js';
@@ -48,12 +50,23 @@ function initials(a) {
   return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
-// Monogram tile. Services with a chromatic brand colour get a soft tint of it;
+// Service tile, best source first:
+//   1. the logo fetched from the service's own site (a.icon),
+//   2. a bundled vector logo for well-known brands,
+//   3. a monogram.
+// Bundled logos and monograms take a soft tint of a chromatic brand colour;
 // greys, blacks and unknown services stay neutral.
 function avatar(a, size = 32) {
-  const brand = brandFor(a.issuer);
-  const tint = brand && isChromatic(brand.c) ? brand.c : '';
-  return `<div class="avatar${tint ? ' tinted' : ''}" style="--s:${size}px${tint ? `;--c:${tint}` : ''}">${esc(initials(a))}</div>`;
+  if (a.icon) {
+    return `<div class="avatar logo" style="--s:${size}px"><img src="${esc(a.icon)}" alt="" draggable="false"></div>`;
+  }
+  const key = brandKey(a);
+  const logo = LOGOS[key];
+  const color = logo?.c || brandFor(a.issuer)?.c || '';
+  const tint = color && isChromatic(color) ? color : '';
+  const cls = `avatar${tint ? ' tinted' : ''}${logo ? ' glyph' : ''}`;
+  const body = logo ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${esc(logo.p)}"/></svg>` : esc(initials(a));
+  return `<div class="${cls}" style="--s:${size}px${tint ? `;--c:${tint}` : ''}">${body}</div>`;
 }
 
 function isChromatic(hex) {
@@ -144,6 +157,22 @@ async function refresh() {
   }
   S.accounts = await vault.loadAccounts();
   updateSiteMatches();
+  requestIcons();
+}
+
+// Ask the background worker to fetch missing logos. It saves them into the vault;
+// the storage listener below then re-renders the list.
+function requestIcons() {
+  if (!S.settings.siteIcons || !S.accounts.some((a) => iconDue(a))) return;
+  ext.runtime.sendMessage({ type: 'popup:icons' }).catch(() => {});
+}
+
+// A cached logo belongs to the domain it came from; renaming an account or giving it
+// another site makes it stale.
+function dropStaleIcons() {
+  for (const a of S.accounts) {
+    if ((a.icon || a.iconAt) && a.iconFrom !== iconDomain(a)) Object.assign(a, { icon: '', iconAt: 0, iconFrom: '' });
+  }
 }
 
 function updateSiteMatches() {
@@ -152,9 +181,11 @@ function updateSiteMatches() {
 }
 
 async function persist() {
+  dropStaleIcons();
   await vault.saveAccounts(S.accounts);
   await vault.touch();
   updateSiteMatches();
+  requestIcons();
 }
 
 async function computeCodes() {
@@ -475,7 +506,9 @@ function viewSettings() {
         ${toggle(t('compact'), 'data-setting="density" data-on="compact" data-off="comfortable"', s.density === 'compact')}
         ${toggle(t('hideCodes'), 'data-setting="hideCodes"', s.hideCodes)}
         ${toggle(t('showNext'), 'data-setting="showNextCode"', s.showNextCode)}
+        ${toggle(t('siteIcons'), 'data-setting="siteIcons"', s.siteIcons)}
       </div>
+      <p class="hint">${esc(t('siteIconsHelp'))}</p>
     </section>
     <section class="group">
       <h2>${esc(t('data'))}</h2>
@@ -959,6 +992,7 @@ app.addEventListener('change', async (e) => {
     S.settings = await vault.saveSettings({ [key]: value });
     applyTheme();
     if (key === 'hideCodes' || key === 'showNextCode') S.codes.clear();
+    if (key === 'siteIcons') requestIcons();
   }
 });
 
